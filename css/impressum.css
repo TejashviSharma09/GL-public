@@ -1,0 +1,259 @@
+/* $$$$$ Impressum refresh page. Shared tokens and hero primitives come from home-figma-test.css. */
+
+/* $$$$$ Hero: approved inner banner with the refreshed transparent header and a centered page title only. */
+.grandlane-page .gl-impressum-hero {
+    min-height: 520px;
+}
+
+.grandlane-page .gl-impressum-hero .gl-hero__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+    filter: saturate(0.95) contrast(1.05);
+}
+
+.grandlane-page .gl-impressum-hero .gl-hero__overlay {
+    background:
+        linear-gradient(180deg, rgba(7, 24, 36, 0.6) 0%, rgba(7, 24, 36, 0.24) 46%, rgba(6, 31, 56, 0.74) 100%),
+        linear-gradient(90deg, rgba(5, 22, 34, 0.68), rgba(5, 22, 34, 0.18) 78%);
+}
+
+.grandlane-page .gl-impressum-hero .gl-hero__content {
+    min-height: 520px;
+    align-items: center;
+    justify-content: center;
+    padding: 150px 0 70px;
+    text-align: center;
+}
+
+.grandlane-page .gl-impressum-hero .gl-hero__copy {
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.grandlane-page .gl-impressum-hero .gl-hero__copy h1 {
+    max-width: 100%;
+    margin: 0;
+    font-size: clamp(46px, 6vw, 76px);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+}
+
+/* $$$$$ Legal details panel: chauffeur image left, icon cards right, on a deep blue gradient. */
+.gl-impressum {
+    padding: 96px 0 104px;
+    background: linear-gradient(180deg, #f4fafe 0%, #eef8ff 100%);
+}
+
+.gl-impressum__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    align-items: stretch;
+    overflow: hidden;
+    border-radius: 28px;
+    background: linear-gradient(140deg, #061f38 0%, #082b4b 48%, #0a426d 100%);
+    box-shadow: 0 30px 70px rgba(6, 31, 56, 0.22);
+}
+
+.gl-impressum__media {
+    position: relative;
+    min-height: 100%;
+    margin: 0;
+    background: #061f38;
+}
+
+.gl-impressum__media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 78% center;
+}
+
+.gl-impressum__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(6, 31, 56, 0.12) 38%, rgba(6, 31, 56, 0.86) 100%);
+}
+
+.grandlane-page .gl-impressum__map {
+    position: absolute;
+    z-index: 2;
+    bottom: 28px;
+    left: 50%;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 22px;
+    border: 1px solid rgba(174, 224, 255, 0.5);
+    border-radius: 999px;
+    background: rgba(6, 31, 56, 0.55);
+    color: #eaf7ff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    backdrop-filter: blur(12px);
+    transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.grandlane-page .gl-impressum__map:hover,
+.grandlane-page .gl-impressum__map:focus-visible {
+    border-color: rgba(201, 236, 255, 0.85);
+    background: rgba(10, 66, 109, 0.85);
+    color: #ffffff;
+    transform: translateX(-50%) translateY(-2px);
+}
+
+.grandlane-page .gl-impressum__map svg {
+    flex: none;
+}
+
+.gl-impressum__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 52px 54px;
+    color: #eaf7ff;
+}
+
+.gl-impressum__content .gl-eyebrow {
+    color: #8fd6ff;
+}
+
+.gl-impressum__title {
+    margin: 10px 0 28px;
+    color: #ffffff;
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(30px, 3vw, 40px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+.gl-impressum__cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.gl-impressum-card {
+    padding: 22px 20px;
+    border: 1px solid rgba(160, 214, 255, 0.22);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.gl-impressum-card:hover {
+    border-color: rgba(160, 214, 255, 0.42);
+    background: rgba(255, 255, 255, 0.09);
+    transform: translateY(-2px);
+}
+
+.gl-impressum-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    background: rgba(143, 214, 255, 0.12);
+    color: #8fd6ff;
+}
+
+.gl-impressum-card h3 {
+    margin: 0 0 8px;
+    color: #8fd6ff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.gl-impressum-card p {
+    margin: 0 0 4px;
+    color: rgba(234, 247, 255, 0.92);
+    font-size: 0.75rem;
+    line-height: 1.6;
+}
+
+.gl-impressum-card p:last-child {
+    margin-bottom: 0;
+}
+
+.grandlane-page .gl-impressum-card a {
+    color: #ffffff;
+    border-bottom: 1px solid rgba(143, 214, 255, 0.35);
+    transition: border-color 180ms ease, color 180ms ease;
+}
+
+.grandlane-page .gl-impressum-card a:hover,
+.grandlane-page .gl-impressum-card a:focus-visible {
+    border-color: #8fd6ff;
+    color: #8fd6ff;
+}
+
+@media (max-width: 991px) {
+    .gl-impressum {
+        padding: 72px 0 80px;
+    }
+
+    .gl-impressum__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gl-impressum__media {
+        min-height: 380px;
+    }
+
+    .gl-impressum__content {
+        padding: 42px 36px;
+    }
+}
+
+@media (max-width: 575px) {
+    .grandlane-page .gl-impressum-hero,
+    .grandlane-page .gl-impressum-hero .gl-hero__content {
+        min-height: 420px;
+    }
+
+    .grandlane-page .gl-impressum-hero .gl-hero__content {
+        padding: 132px 0 56px;
+    }
+
+    .gl-impressum {
+        padding: 56px 0 64px;
+    }
+
+    .gl-impressum__grid {
+        border-radius: 22px;
+    }
+
+    .gl-impressum__media {
+        min-height: 300px;
+    }
+
+    .gl-impressum__map {
+        bottom: 20px;
+        padding: 12px 18px;
+        font-size: 10px;
+    }
+
+    .gl-impressum__content {
+        padding: 34px 24px;
+    }
+
+    .gl-impressum__cards {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

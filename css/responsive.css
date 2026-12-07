@@ -1,0 +1,769 @@
+@media screen and (max-width:1023px) {
+  header .navbar {
+    padding: 5px 12px
+  }
+  .footer-logo img, header .navbar-brand img {
+    height: 45px
+  }
+  header .navbar-expand-md .navbar-nav .nav-link {
+    font-size: 14px;
+    padding: 10px 12px
+  }
+  .heroarea h1 {
+    font-size: 45px;
+    margin: 145px 0 25px
+  }
+  .heroarea p {
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 26px
+  }
+  .HomeServices, .WhyGrandlane {
+    padding: 40px 0
+  }
+  .WhyGrandlane h3 {
+    font-size: 16px;
+    margin: 10px 0 7px
+  }
+  .WhyGrandlane p {
+    line-height: 22px;
+    padding: 0
+  }
+  .topAirport {
+    padding: 30px 0 90px
+  }
+  .topAirport .slick-prev.slick-arrow {
+    left: 43%;
+    bottom: -50px
+  }
+  .topAirport .slick-next.slick-arrow {
+    right: 43%;
+    bottom: -50px
+  }
+  .serviceBox h3 {
+    font-size: 17px
+  }
+  .videohome .container {
+    padding: 60px 10px 70px
+  }
+  .videohome .play {
+    top: 28%;
+    right: 20px
+  }
+  .videohome .play img {
+    width: 70px
+  }
+  .BestFleet {
+    padding: 30px 0 110px
+  }
+  .BestFleet .slick-next.slick-arrow, .reivewSaying .slick-next.slick-arrow {
+    right: 42%
+  }
+  .BestFleet .slick-prev.slick-arrow, .reivewSaying .slick-prev.slick-arrow {
+    left: 42%
+  }
+  footer {
+    padding: 25px 0 20px
+  }
+  .footer-logo {
+    padding: 0 0 20px
+  }
+  .footer {
+    padding: 20px 0
+  }
+  .footer h2 {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    font-size: 18px
+  }
+  .footer li a {
+    font-size: 13px
+  }
+}
+@media screen and (max-width:767px) {
+  .copy-txt, .socialFoot {
+    text-align: center
+  }
+  .d-hide {
+    display: block !important
+  }
+  .m-hide {
+    display: none !important
+  }
+  .RatedHome, .heroarea p, .heroarea p br, .vehicleblacktop li a i, .vehicleblacktop p, .videohome p br {
+    display: none
+  }
+  header .navbar {
+    padding: 5px 12px
+  }
+  .footer-logo img, header .navbar-brand img {
+    height: 35px
+  }
+  header .navbar-toggler-icon {
+    content: '';
+    background: url(../images/menu.svg) center top/100% no-repeat;
+    width: 35px;
+    height: 30px;
+    position: absolute;
+    top: 9px;
+    right: 0;
+    transition-property: all .2s linear 0s;
+    -moz-transition: .2s linear;
+    -webkit-transition: .2s linear;
+    -o-transition: .2s linear
+  }
+  .heroarea {
+    overflow: hidden;
+    padding: 0;
+/*    background: #fff;*/
+    margin-top: 78px;
+  }
+/*
+  .heroarea:before {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background: rgb(255 255 255 / 45%);
+    content: '';
+    width: 100%;
+    height: 100%;
+  }
+*/
+  .heroarea .container {
+    padding: 0;
+    z-index: 9;
+    position: relative;
+  }
+  .heroarea h1 {
+    font-size: 24px;
+    margin: 15px 15px 15px;
+    font-weight: 700;
+    color: #fff
+  }
+  .heroarea p {
+    font-size: 16px;
+    padding: 0 10px 25px
+  }
+  .BookingFrom .tab-pane, .listhead {
+    padding: 10px 15px
+  }
+  .form-control, select.form-control:not([size]):not([multiple]) {
+    height: 44px
+  }
+  .HomeServices, .WhyGrandlane, .aboutb, .aboutbox, .airportwrap {
+    padding: 30px 0
+  }
+  .HomeServices h2, .WhyGrandlane h2 {
+    margin-bottom: 40px;
+    font-size: 20px
+  }
+  .BestFleet, .reivewSaying, .topAirport {
+    padding: 30px 0
+  }
+  .topAirport h2 {
+    margin-bottom: 30px;
+    font-size: 22px
+  }
+  .BestFleet .slick-prev.slick-arrow, .reivewSaying .slick-prev.slick-arrow, .topAirport .slick-prev.slick-arrow {
+    left: 38%;
+    bottom: -50px
+  }
+  .airportHome {
+    min-height: 210px
+  }
+  .BestFleet .slick-next.slick-arrow, .reivewSaying .slick-next.slick-arrow, .topAirport .slick-next.slick-arrow {
+    right: 38%;
+    bottom: -50px
+  }
+  .airportHome span {
+    left: 10px;
+    bottom: 15px;
+    font-size: 16px
+  }
+  .serviceBox {
+    margin-bottom: 20px
+  }
+  .videohome .container {
+    padding: 70px 15px 50px
+  }
+  .videohome .btn-orange {
+    margin-top: 5px;
+    padding: 6px 25px;
+    line-height: 42px
+  }
+
+  .BestFleet h2, .reivewSaying h2, .videohome h2 {
+    margin-bottom: 25px;
+    font-size: 22px
+  }
+  .videohome p {
+    margin-bottom: 20px;
+    line-height: 24px;
+    font-size: 15px
+  }
+  .BestFleet .container {
+    padding: 0 5px
+  }
+  .BestFleet .slick-initialized .slick-slide, .reivewSaying .slick-initialized .slick-slide {
+    padding: 5px
+  }
+  .fleet-car {
+    height: auto;
+    margin-bottom: 10px;
+    min-height: 100px
+  }
+  .fleetbx h4 {
+    font-size: 18px;
+    margin-bottom: 15px
+  }
+  .reivewBox {
+    min-height: inherit
+  }
+  .reivewSaying p {
+    font-size: 16px;
+    line-height: 24px;
+    margin-bottom: 20px;
+    letter-spacing: 0
+  }
+.homefaqs {
+    padding: 35px 0;
+    overflow: hidden;
+}
+
+  .homeFaq h2 {
+    margin-bottom: 35px;
+    font-size: 22px
+  }
+  .homeFaq .card .card-header .btn-header-link {
+    padding: 8px 30px 8px 10px;
+    line-height: 24px
+  }
+  .homeFaq .card .card-header .btn-header-link:after {
+    position: absolute;
+    right: 10px
+  }
+  .homecontact {
+    background: url("../images/homecontactbg.png") center top/cover no-repeat;
+    padding: 30px 0
+  }
+  .homecontact h2 {
+    margin-bottom: 30px;
+    font-size: 24px
+  }
+  .HomeAbout, .moreairportwrap {
+    padding: 25px 0
+  }
+  .HomeAbout h2 {
+    margin-bottom: 15px;
+    font-size: 20px
+  }
+  .HomeAbout p {
+    font-size: 15px;
+    line-height: 22px;
+    margin-bottom: 15px
+  }
+  .HomeAbout h3 {
+    font-size: 18px;
+    margin-bottom: 5px
+  }
+  footer {
+    padding: 15px 0 20px
+  }
+  .footer-logo {
+    padding: 0 0 15px
+  }
+  .SelectVehicle, .footer {
+    padding: 15px 0 0
+  }
+  .footer h2 {
+    margin-bottom: 8px;
+    font-size: 16px
+  }
+  .footer ul {
+    margin-bottom: 25px
+  }
+  .copyright {
+    padding: 5px 0 0
+  }
+  .copy-txt {
+    padding-top: 7px;
+    line-height: 26px;
+    margin: 0 0 15px
+  }
+  .socialFoot a {
+    margin: 0 10px
+  }
+  .aboutb h2, .aboutwrap h2, .aboutwrap p {
+    margin-bottom: 15px
+  }
+  .inner-banner {
+    padding: 40px 0
+  }
+  .inner-banner h1 {
+    font-size: 26px
+  }
+  .aboutb h2 {
+    font-size: 18px;
+    line-height: 28px
+  }
+  .aboutb p {
+    font-size: 16px;
+    line-height: 26px
+  }
+  .aboutbox h2 {
+    font-size: 20px
+  }
+  .aboutbox img {
+    width: 70px
+  }
+  .aboutFour {
+    padding: 30px 0 10px;
+    overflow: hidden
+  }
+  .aboutFour .container {
+    padding: 0 10px
+  }
+  .FourCol {
+    padding: 10px;
+    height: 180px;
+    font-size: 15px;
+    line-height: 24px;
+    margin-bottom: 20px
+  }
+  .FourCol img {
+    height: 35px
+  }
+  .FourCol span {
+    top: 15px;
+    right: 10px;
+    font-size: 40px
+  }
+  .aboutleft, .tripleft {
+    width: 100%
+  }
+  .aboutright {
+    width: 100%;
+    padding: 15px
+  }
+  .aboutwrap h2 {
+    font-size: 22px;
+    line-height: 30px
+  }
+  .aboutwrap p {
+    font-size: 16px;
+    line-height: 26px
+  }
+  .chooseList, .contactwap {
+    padding: 20px 0
+  }
+  .contactform h2 {
+    font-size: 18px;
+    line-height: 28px;
+    margin-bottom: 35px
+  }
+  .airportwrap h2, .airportwrap p {
+    font-size: 16px;
+    line-height: 26px
+  }
+  .contactform .btn-orange {
+    padding: 15px 20px;
+    width: 100%
+  }
+  .airportwrap h2 {
+    margin: 15px 0 10px;
+    font-weight: 600
+  }
+  .airportwrap p {
+    margin-bottom: 10px
+  }
+  .mb-80 {
+    margin-bottom: 40px
+  }
+  .vehicleblacktop h1 {
+    font-size: 22px;
+    margin-bottom: 0
+  }
+  .vehiclelist h2 {
+    padding-bottom: 7px;
+    font-size: 22px
+  }
+  .vehiclelist .user-data {
+    font-size: 14px
+  }
+  .user-data span {
+    padding: 7px 10px;
+    margin-right: 6px;
+    margin-bottom: 7px
+  }
+  .tripRight {
+    width: 100%;
+    padding: 15px 10px 10px;
+    font-size: 15px;
+    line-height: 22px
+  }
+  .tripcomfortable h4 {
+    font-size: 26px;
+    line-height: 32px;
+    margin-bottom: 25px
+  }
+  .vehicleblacktop ul {
+    margin-top: 20px
+  }
+  .vehicleblacktop li {
+    float: left;
+    margin-right: 0;
+    width: 25%
+  }
+  .vehicleblacktop li a {
+    width: 90%;
+    position: relative;
+    padding: 48px 5px 5px;
+    height: auto;
+    border-radius: 5px;
+    font-size: 10px;
+    line-height: 22px
+  }
+  .vehicleblacktop li a span {
+    background: #19232d;
+    width: 40px;
+    height: 40px;
+    line-height: 38px;
+    text-align: center;
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 5px;
+    border-radius: 5px;
+    font-size: 16px;
+    right: 0;
+    margin: 0 auto
+  }
+  .vehicleblacktop {
+    padding: 15px 0;
+	  margin: 0px;
+  }
+  .mapView {
+    height: 250px
+  }
+  .mapAddresss p {
+    font-size: 14px;
+    line-height: 22px
+  }
+  .SelectVehicle h2 {
+    font-size: 24px;
+    margin-bottom: 20px
+  }
+  .paymentTotal {
+    margin-bottom: 20px;
+    padding: 12px 15px;
+    font-size: 16px
+  }
+  .RoutesTable tbody tr td {
+    padding: 11px 8px;
+    font-size: 12px
+  }
+  .blogdetailpage p {
+    color: #666;
+    line-height: 24px !important;
+    font-size: 14px;
+    margin-bottom: 15px
+  }
+  .blogpagewrap {
+    width: 100%;
+    padding: 30PX 0;
+    position: relative
+  }
+  header .dropdown-menu.mega-airport .dropdown-item {
+    padding: 12px 10px;
+    font-size: 14px
+  }
+  header .dropdown-menu.mega-airport .dropdown-header {
+    padding: 14px 0 4px 10px
+  }
+  .fleetbx h4 {
+    height: 55px
+  }
+  .topAirport .container {
+    padding: 0 3px
+  }
+  .topAirport .slick-initialized .slick-slide {
+    padding: 10px 5px
+  }
+  .formSigns a {
+    font-weight: 600;
+    color: #111;
+    display: block;
+    margin: 8px 0
+  }
+  .formSigns {
+    padding: 15px
+  }
+  .Contactinformation .SelectVehicle {
+    padding: 15px 15px 0
+  }
+  .Contactinformation .SelectVehicle .mb-5 {
+    margin-bottom: 20px !important
+  }
+  .m-banner {
+    width: 100%;
+    background: #000;
+    display: none
+  }
+  header .dropdown-menu.mega-airport {
+    left: 0;
+    min-width: 100%;
+    right: 0;
+    border-radius: 0;
+    padding-bottom: 15px;
+    column-count: inherit;
+    position: inherit !important;
+    top: 0;
+    border: 0;
+    overflow-y: scroll;
+    height: 500px
+  }
+  .moreairportwrap li {
+    float: left;
+    width: calc(50% - 10px);
+    margin-left: 10px
+  }
+  /* update css sher 24 Jan 2023 */
+  header {
+    width: 100%;
+    z-index: 99;
+    position: inherit;
+    margin: 24px 0px 0 0;
+  }
+.heroarea {
+    margin-top: 5px;
+    padding-bottom: 15px;
+}
+  /*.navbar-collapse.collapse.show.newClass{ display: none;}*/
+  .inner-banner {
+    margin-top: 0px;
+  }
+	
+/*=============== UPDATE CSS  ==============*/
+.topAirport .inner-box {
+    height: 130px;
+}
+.topAirport li:first-child {
+    flex: 100%;
+}
+.topAirport li {
+    flex: 50%;
+    padding: 5px;
+}
+.topAirport li:nth-child(4) {
+    flex: 100%;
+}
+.topAirport li:nth-child(5), .topAirport li:nth-child(6) {
+    flex: 50%;
+}
+.topAirport li:nth-child(7) {
+    flex: 100%;
+}	
+.topAirport .hvr-box h4 {
+    line-height: 20px;
+    font-size: 12px;
+}	
+		
+/* NEW FORM UPDATE  */
+.newformupdate .BookingFrom {
+    width: 80%;
+    margin: 0 auto;
+}
+.newformupdate .BookingFrom .nav-tabs .nav-item {
+    width: 35%;
+}
+.newformupdate .BookingFrom .tab-pane {
+    padding: 5px 10px 10px;
+    height: auto;
+}
+.newformupdate .BookingFrom .form-group {
+    position: relative;
+    margin-bottom: 10px;
+    width: 100%;
+    float: left;
+    padding: 0 5px;
+}
+.newformupdate .BookingFrom .form-group.datediv {
+    width: 40%;
+}
+.newformupdate .BookingFrom .form-group.mobiledate{width: 60%;}
+.newformupdate .BookingFrom .btn-orange {
+    padding: 13px 0;
+    text-transform: uppercase;
+    width: 100% !important;
+    margin-top: 0;
+    font-size: 16px;
+}
+.BookingFrom .form-control {
+    font-weight: 500;
+    font-size: 14px;
+	height: 40px;
+}	
+.newformupdate .BookingFrom .nav-tabs .nav-link {
+    text-align: center;
+    border: 0;
+    padding: 14px 0;
+    color: #fff;
+    background: none;
+    font-size: 15px;
+    font-weight: 700;
+}
+.newformupdate .form-control, .newformupdate select.form-control:not([size]):not([multiple]) {
+    height: 40px;
+}	
+.newformupdate .BookingFrom label {
+    text-align: left;
+    font-size: 13px;
+}	
+
+.newformupdate .BookingFrom .nav-tabs .nav-item {
+    width: 46%;
+}
+.newformupdate.sticky .BookingFrom .tab-pane {
+    padding: 5px 5px 5px 15px;
+    height: auto;
+}
+.newformupdate .BookingFrom {
+    width: 90%;
+    margin: 0 auto;
+}
+.innerbanner.sticky {
+    top: 0;
+}
+.innerbanner.sticky h1 {
+    margin: 0 18px 10px !important;
+}
+
+
+/* Aug 2024 - Sher Mohammed Update mobile form */
+/*.pac-container {
+    height: 270px !important;
+    width: 100% !important;
+    left: 0 !important;
+    top: 0 !important;
+    padding: 65px 0 0;
+    height: 100vh !important;
+}
+
+.pac-item {
+    padding: 8px 10px 8px 30px !important;
+    line-height: 24px;
+    font-size: 16px !important;
+}*/
+
+.pac-container {
+    height: auto !important;
+    width: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    box-shadow: inherit !important;
+    border: 0px !important;
+            padding: 0 30px !important;
+}
+.pac-item {
+    cursor: default;
+    padding: 8px 4px 8px 40px !important;
+    text-overflow: inherit;
+    overflow: inherit;
+    white-space: inherit;
+    line-height: 24px;
+    text-align: left;
+    border-top: 0px;
+    font-size: 14px !important;
+    color: #515151;
+    position: relative !important;
+    border-bottom: 1px solid #e6e6e6;
+}
+.pac-icon {
+    position: absolute;
+    left: 16px;
+    top: 7px;
+}
+
+
+.activepopup .activepop {
+    position: fixed !important;
+    background: #fff;
+    left: 0;
+    top: 0;
+    z-index: 99999;
+    width: 100%;
+    border-radius: 0!important;
+    border-bottom: 1px solid #cecece!important;
+    padding-bottom: 10px;
+    height: 100vh!important;
+    height: 100vh!important;
+    padding: 105px 40px 5px!important;
+    width: 100% !important;
+}
+
+.activepopup .remove {
+    position: absolute;
+    right: auto;
+    z-index: 1001;
+    width: 25px;
+    height: 25px;
+    top: 50px;
+    display: block;
+}
+.activepopup .remove a {
+    color: #000;
+    font-weight: 600;
+    font-style: normal;
+}
+html { overflow-x:hidden !important; }
+*{ margin:0; padding:0; box-sizing:border-box; /*overflow:inherit!important; */    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;}
+
+body{overflow:inherit!important;}
+
+#one-Way-Cont form .input__container {
+    display: block;
+    clear: both;
+    background: #fff;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.topAirport .image-box { height: 130px;}
+
+
+#main-button {
+        display: block;
+    position: fixed;
+    right: 20px;
+    bottom: 100px;
+    text-align: center;
+    line-height: 55px;
+}
+#main-button.open ~ a:nth-of-type(1) {
+    bottom: 170px;
+    z-index: 999999;
+    position: fixed;
+    right: 20px;
+}
+#main-button.open ~ a:nth-of-type(2) {
+    position: fixed;
+    bottom: 235px;
+    right: 20px;
+}
+.testimonialHome .btn-orange{
+    display:block;
+}
+
+.testimonialHome .slick-slider {
+        position: inherit !important;
+}
+
+
+
+
+}

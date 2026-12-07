@@ -1,0 +1,115 @@
+/* $$$$$ Airport refresh page-specific styles. Shared components live in grandlane-refresh-core.css. */
+.gl-airport-hero {
+    min-height: 650px; /* $$$$$ Production refresh styling retains the common inner-banner height after route cutover. */
+}
+
+.gl-airport-hero .gl-hero__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: saturate(0.95) contrast(1.05);
+}
+
+.gl-trust-strip {
+    background: #ffffff;
+    border-bottom: 1px solid rgba(16, 24, 40, 0.1);
+}
+
+.gl-trust-strip__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+}
+
+.gl-trust-strip__grid span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 84px;
+    padding: 18px 20px;
+    color: #172033;
+    font-weight: 600;
+    background: #ffffff;
+}
+
+.gl-airport-blocks {
+    display: grid;
+    gap: 52px;
+}
+
+.gl-airport-block {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 42px;
+    align-items: center;
+}
+
+.gl-airport-block--reverse {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+}
+
+.gl-airport-block--reverse .gl-airport-block__image {
+    order: 2;
+}
+
+.gl-airport-block__image {
+    overflow: hidden;
+    border-radius: 8px;
+    background: #eef2f5;
+    aspect-ratio: 4 / 3;
+}
+
+.gl-airport-block__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.gl-airport-block__copy {
+    color: #526070;
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+.gl-airport-block__copy h3 {
+    margin: 0 0 16px;
+    color: #172033;
+    font-size: clamp(1.6rem, 2.5vw, 2.35rem);
+    line-height: 1.1;
+}
+
+.gl-airport-block__copy p {
+    margin: 0 0 14px;
+}
+
+.gl-airport-pricing .gl-dark-cta {
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .gl-trust-strip__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gl-airport-block,
+    .gl-airport-block--reverse {
+        grid-template-columns: 1fr;
+    }
+
+    .gl-airport-block--reverse .gl-airport-block__image {
+        order: 0;
+    }
+}
+
+@media (max-width: 560px) {
+    .gl-trust-strip__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gl-trust-strip__grid span {
+        min-height: 64px;
+    }
+}

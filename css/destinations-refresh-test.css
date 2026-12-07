@@ -1,0 +1,263 @@
+/* $$$$$ Destinations-only layout builds on the home and airport refresh blue design tokens. */
+.gl-destinations-hero .gl-hero__media img {
+    object-position: center 42%;
+}
+
+.gl-destinations-directory {
+    position: relative;
+    background:
+        radial-gradient(circle at 100% 0, rgba(10, 168, 220, 0.1), transparent 30%),
+        var(--gl-bg);
+}
+
+.gl-destinations-directory > .gl-container > .gl-section__intro {
+    max-width: 720px;
+    margin-bottom: 48px;
+}
+
+.gl-destinations-directory__groups {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 52px 64px;
+    align-items: start;
+}
+
+.gl-destinations-country {
+    min-width: 0;
+}
+
+.gl-destinations-country__header {
+    margin-bottom: 10px;
+}
+
+.gl-destinations-country__header h3 {
+    margin: 0;
+    color: var(--gl-ink);
+    font-family: "Inter", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-transform: uppercase;
+}
+
+.gl-destinations-country__list {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.gl-destinations-country__list li {
+    min-width: 0;
+}
+
+.gl-destinations-country__list a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 7px 0;
+    color: var(--gl-brand-dark) !important;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.45;
+    text-decoration: none;
+    transition: color 180ms ease, transform 180ms ease;
+}
+
+.gl-destinations-country__list a:hover,
+.gl-destinations-country__list a:focus-visible {
+    color: var(--gl-ink) !important;
+    transform: translateX(4px);
+}
+
+.gl-destinations-country__list a:focus-visible {
+    outline: 2px solid var(--gl-brand);
+    outline-offset: 3px;
+}
+
+.gl-destinations-directory__body {
+    width: 100%;
+    max-width: none;
+    margin: 52px 0 0;
+    border-left: 3px solid var(--gl-brand);
+    padding: 4px 0 4px 26px;
+    color: var(--gl-ink-soft);
+}
+
+.gl-destinations-directory__body p {
+    margin: 0;
+}
+
+.gl-destinations-directory__body p + p {
+    margin-top: 18px;
+}
+
+.gl-destinations-empty {
+    max-width: 680px;
+    margin: 0 auto;
+    border: 1px solid var(--gl-border);
+    border-radius: 24px;
+    padding: 48px 32px;
+    background: #fff;
+    box-shadow: var(--gl-shadow-soft);
+    text-align: center;
+}
+
+.gl-destinations-empty__icon {
+    display: inline-grid;
+    width: 64px;
+    height: 64px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--gl-brand-soft);
+    color: var(--gl-brand);
+}
+
+.gl-destinations-empty h3 {
+    margin: 20px 0 8px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 36px;
+    font-weight: 600;
+}
+
+.gl-destinations-empty p {
+    margin: 0 auto 24px;
+    color: var(--gl-ink-soft);
+}
+
+/* $$$$$ Destinations contact form aligns with the refreshed content width and keeps the existing functional fields/captcha. */
+.gl-destinations-refresh-page .homecontact {
+    width: 100%;
+    padding: 72px 0;
+    background: #eef4f9;
+    color: var(--gl-ink);
+}
+
+.gl-destinations-refresh-page .homecontact .container {
+    width: min(1160px, calc(100% - 40px));
+    max-width: none;
+    margin: 0 auto;
+    padding-right: 0;
+    padding-left: 0;
+}
+
+.gl-destinations-refresh-page .homecontact h4 {
+    margin: 0 0 30px;
+    padding: 0;
+    color: var(--gl-ink);
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(34px, 4vw, 46px);
+    font-weight: 600;
+    line-height: 1.1;
+    text-align: left;
+}
+
+.gl-destinations-refresh-page .homecontact label {
+    color: #294d69;
+    font-weight: 600;
+    opacity: 1;
+}
+
+.gl-destinations-refresh-page .homecontact .form-control {
+    min-height: 48px;
+    border: 1px solid #bfd0de;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.gl-destinations-refresh-page .homecontact .imgCaptcha .form-control {
+    display: inline-block;
+    width: 42%;
+}
+
+.gl-destinations-refresh-page .homecontact .imgCaptcha img {
+    max-width: 92px;
+    height: 48px;
+    object-fit: contain;
+    vertical-align: top;
+}
+
+.gl-destinations-refresh-page .homecontact .imgCaptcha a {
+    display: inline-block;
+    margin-left: 6px;
+    color: var(--gl-brand-dark);
+    font-size: 12px;
+    line-height: 1.2;
+    vertical-align: middle;
+}
+
+.gl-destinations-refresh-page .homecontact .btn-orange {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 29px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--gl-brand-dark);
+    color: #fff;
+}
+
+/* $$$$$ Dedicated 404 recovery actions remain readable against the shared refresh error layout. */
+.gl-destinations-not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.gl-destinations-not-found__actions .gl-button--ghost {
+    border-color: var(--gl-brand);
+    color: var(--gl-brand-dark) !important;
+}
+
+.gl-destinations-not-found__home {
+    padding: 10px 4px;
+    color: var(--gl-ink-soft) !important;
+    font-size: 14px;
+    text-decoration: underline !important;
+    text-underline-offset: 4px;
+}
+
+/* $$$$$ Collapse the compact country directory cleanly without reintroducing card layouts. */
+@media (max-width: 991px) {
+    .gl-destinations-directory__groups {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 42px 44px;
+    }
+}
+
+@media (max-width: 767px) {
+    .gl-destinations-directory > .gl-container > .gl-section__intro {
+        margin-bottom: 32px;
+    }
+
+    .gl-destinations-directory__groups {
+        grid-template-columns: 1fr;
+        gap: 34px;
+    }
+
+    .gl-destinations-directory__body {
+        margin-top: 36px;
+        padding-left: 18px;
+    }
+
+    .gl-destinations-empty {
+        padding: 36px 22px;
+    }
+
+    .gl-destinations-refresh-page .homecontact {
+        padding: 52px 0;
+    }
+
+    .gl-destinations-refresh-page .homecontact .btn-orange {
+        margin-top: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gl-destinations-country__list a {
+        transition: none;
+    }
+}

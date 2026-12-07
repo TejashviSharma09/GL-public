@@ -1,0 +1,51 @@
+<?php
+global $CCpu, $defaultLinks;
+
+$this->insert('partials/refresh/helpers');
+$notFoundLabel = (string) ($GLOBALS['ar_define_langterms']['NOT_FOUND_WORD'] ?? 'Page not found');
+$homeLabel = (string) ($GLOBALS['ar_define_langterms']['MSG_ALL_GO_TO_HOME_PAGE'] ?? 'Go to home page');
+$notFoundSeo = [
+    'title' => $notFoundLabel . ' | Grandlane Transfer',
+    'description' => '',
+    'robots' => 'noindex, follow',
+    'language' => (string) ($CCpu->lang ?? 'en'),
+    'og_locale' => 'en_US',
+    'site_name' => (string) ($GLOBALS['ar_define_settings']['SITE_NAME_1'] ?? 'Grandlane Transfer'),
+    'image' => (string) ($GLOBALS['logoimage'] ?? ''),
+];
+
+$this->layout('layouts/refreshlayout'); // $$$$$ Refresh-only 404 avoids changing the malformed shared live 404 template.
+?>
+
+<?php $this->push('meta'); ?>
+<?php $this->insert('partials/refresh/seo-meta', ['seo' => $notFoundSeo]); ?>
+<?php $this->end(); ?>
+
+<?php $this->push('csshead'); ?>
+<link href="<?= $GLOBALS['weburl']; ?>css/bootstrap.min.css" rel="stylesheet" type="text/css">
+<link href="<?= $GLOBALS['weburl']; ?>css/home-figma-test.css?v=20261121-mobile-nav-1" rel="stylesheet" type="text/css"><!-- $$$$$ Load shared mobile booking and slider-control fixes. -->
+<link href="<?= $GLOBALS['weburl']; ?>css/airport-refresh-test.css?v=20260815-airport-pricing-1" rel="stylesheet" type="text/css">
+<?php $this->end(); ?>
+
+<main class="grandlane-page gl-airport-refresh-page gl-airport-not-found-page">
+    <?php $this->insert('partials/header-new', ['link' => $link, 'refreshContent' => $refreshContent ?? ['terms' => []]]); ?><!-- $$$$$ Shared refresh header labels remain translated on 404 pages. -->
+    <section class="gl-airport-not-found" aria-labelledby="airport-not-found-title">
+        <div class="gl-container gl-airport-not-found__content">
+            <p class="gl-eyebrow">404</p>
+            <h1 id="airport-not-found-title"><?= htmlspecialchars($notFoundLabel, ENT_QUOTES, 'UTF-8'); ?></h1>
+            <p>The requested airport transfer page is unavailable.</p>
+            <a class="gl-button" href="<?= htmlspecialchars($link['home'] ?? $GLOBALS['weburl'], ENT_QUOTES, 'UTF-8'); ?>"><?= htmlspecialchars($homeLabel, ENT_QUOTES, 'UTF-8'); ?></a>
+        </div>
+    </section>
+    <?php $this->insert('partials/footer-new', ['homeContent' => ['terms' => []], 'services' => []]); ?>
+</main>
+
+<?php $this->push('scriptsbottom'); ?>
+<script src="<?= $GLOBALS['weburl']; ?>js/jquery-1.11.1.min.js"></script>
+<script src="<?= $GLOBALS['weburl']; ?>js/popper.min.js"></script>
+<script src="<?= $GLOBALS['weburl']; ?>js/bootstrap.min.js"></script>
+<?php $this->end(); ?>
+
+<?php $this->push('afterscriptsbottom'); ?>
+<script src="<?= $GLOBALS['weburl']; ?>js/home-figma-test.js?v=20260822-image-fallback-1"></script><!-- $$$$$ Load the shared refreshed-page image fallback. -->
+<?php $this->end(); ?>

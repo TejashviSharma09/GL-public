@@ -1,0 +1,1205 @@
+/* $$$$$ Carselect (booking step 2) refresh styles. Shared tokens, header, footer and container
+   come from home-figma-test.css; only step-2 classes live here and all of them are gl-carselect-*. */
+.grandlane-page.gl-carselect-refresh-page {
+    background: var(--gl-bg);
+}
+
+/* $$$$$ Step 2 has no hero, so it clears the fixed chrome itself: .gl-offer-bar is fixed at top 0
+   (25px) and .gl-header--new is fixed at top 24px (93px desktop, 83px at <=760px). The stack measures
+   117px desktop and 107px on phones; 150px/118px keeps a deliberate gap and matches the offsets the
+   shared refreshed stylesheet already uses for .gl-hero__content. The padding lives on <main> so the
+   pale page background, not the translucent journey strip, sits behind the navbar. */
+.grandlane-page.gl-carselect-refresh-page {
+    padding-top: 150px;
+}
+
+/* $$$$$ The shared refreshed header is deliberately transparent at the top of a page and only turns
+   dark once .is-scrolled is added, because every other inner page opens on a hero image. Step 2 has no
+   hero, so white navigation links would sit on the pale canvas. Keep the dark treatment from the first
+   pixel here (higher specificity than the shared transparent rule, later stylesheet in the cascade). */
+.grandlane-page.gl-carselect-refresh-page .gl-header--new {
+    background: rgba(7, 24, 35, 0.9);
+    backdrop-filter: blur(14px);
+}
+
+/* $$$$$ Header action colors, restored for this page. home-figma-test.css resets links with
+   .grandlane-page a { color: inherit } (0,1,1), which outranks the single-class .gl-phone and
+   .gl-button color declarations (0,1,0). Over a hero image that only dimmed the phone number, but on
+   this fixed dark navbar it rendered the phone in page ink and the Sign in label dark on brand cyan.
+   Page scope lifts the two declarations above the reset without touching the shared stylesheet. */
+.grandlane-page.gl-carselect-refresh-page .gl-header--new .gl-phone {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.grandlane-page.gl-carselect-refresh-page .gl-header--new .gl-phone:hover,
+.grandlane-page.gl-carselect-refresh-page .gl-header--new .gl-phone:focus {
+    color: #ffffff;
+}
+
+.grandlane-page.gl-carselect-refresh-page .gl-header--new .gl-button {
+    color: #ffffff;
+}
+
+.grandlane-page.gl-carselect-refresh-page .gl-header--new .gl-button:hover,
+.grandlane-page.gl-carselect-refresh-page .gl-header--new .gl-button:focus {
+    color: #ffffff;
+}
+
+.gl-carselect-refresh-page .gl-carselect-icon {
+    display: inline-flex;
+    align-items: center;
+    color: var(--gl-brand);
+}
+
+/* $$$$$ Journey strip: live booking summary, mirrors the legacy bookingheader banner position. */
+.gl-carselect-journey {
+    border-bottom: 1px solid var(--gl-border);
+    background: rgba(230, 248, 255, 0.55);
+}
+
+.gl-carselect-journey__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 26px;
+    padding: 18px 0;
+    font-size: 14px;
+}
+
+.gl-carselect-journey__group {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gl-muted);
+    min-width: 0;
+}
+
+.gl-carselect-journey__route {
+    color: var(--gl-ink);
+    flex-wrap: wrap;
+}
+
+.gl-carselect-journey__place {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.gl-carselect-journey__place--pickup > span:last-child {
+    font-weight: 500;
+}
+
+.gl-carselect-journey__arrow {
+    color: var(--gl-muted);
+}
+
+.gl-carselect-journey__rule {
+    width: 1px;
+    height: 20px;
+    background: var(--gl-border);
+}
+
+.gl-carselect-journey__duration {
+    color: var(--gl-muted);
+}
+
+.gl-carselect-journey__mode {
+    border-radius: 999px;
+    background: var(--gl-card);
+    padding: 5px 12px;
+    color: var(--gl-brand-dark);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.gl-carselect-journey__demo {
+    border-radius: 999px;
+    border: 1px dashed var(--gl-brand);
+    padding: 5px 12px;
+    color: var(--gl-brand-dark);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* $$$$$ Page shell */
+.gl-carselect-shell {
+    padding: 34px 0 76px;
+}
+
+/* $$$$$ Sticky fix for the right rail. .grandlane-page sets overflow-x: hidden, and the overflow shorthand
+   resolves that to overflow-y: auto, which turns the page wrapper itself into the scroll container for
+   every descendant. The summary rail therefore stuck inside a box that never scrolls, so on desktop it
+   scrolled away with the card list instead of parking under the fixed header. clip keeps the horizontal
+   guard without creating a scroll container, which hands the rail back to the window scrollport. The
+   earlier hidden value stays in place for browsers without clip support, so those keep today's behavior
+   rather than gaining a horizontal scrollbar. */
+.grandlane-page.gl-carselect-refresh-page {
+    overflow-x: clip;
+    overflow-y: visible;
+}
+
+.gl-carselect-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 30px;
+    color: var(--gl-muted);
+    font-size: 14px;
+    line-height: 1.2;
+    text-decoration: none;
+}
+
+.gl-carselect-back:hover,
+.gl-carselect-back:focus {
+    color: var(--gl-brand);
+    text-decoration: none;
+}
+
+.gl-carselect-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 32px;
+    align-items: start;
+}
+
+.gl-carselect-main {
+    min-width: 0;
+}
+
+.gl-carselect-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.gl-carselect-head__copy {
+    min-width: 0;
+}
+
+.gl-carselect-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gl-brand);
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+}
+
+.gl-carselect-title {
+    margin: 12px 0 0;
+    color: var(--gl-ink);
+    font-size: 44px;
+    line-height: 1.08;
+}
+
+.gl-carselect-subtitle {
+    max-width: 640px;
+    margin: 12px 0 0;
+    color: var(--gl-muted);
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.gl-carselect-count {
+    border-radius: 999px;
+    border: 1px solid var(--gl-border);
+    background: var(--gl-card);
+    padding: 8px 16px;
+    color: var(--gl-muted);
+    font-size: 12px;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+/* $$$$$ Vehicle tiles: one card per ws_cars record, whole tile is the tap target.
+   Three tiles per row on any desktop viewport (the 1188px container leaves 836px beside the 320px
+   rail, which fits three 240px+ tracks). auto-fill degrades that to two-up on tablets and one-up on
+   phones instead of squeezing tiles past their readable width, and never paints a fourth column
+   because the shell is capped at 1188px. */
+.gl-carselect-cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin-top: 30px;
+}
+
+@media (min-width: 640px) {
+    .gl-carselect-cards {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    }
+}
+
+.gl-carselect-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid var(--gl-border);
+    border-radius: 14px;
+    background: var(--gl-card);
+    box-shadow: var(--gl-shadow-soft);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.gl-carselect-card:hover,
+.gl-carselect-card:focus-within {
+    transform: translateY(-3px);
+    border-color: var(--gl-brand);
+    box-shadow: var(--gl-shadow);
+}
+
+.gl-carselect-card__tap {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+}
+
+.gl-carselect-card__media {
+    position: relative;
+    display: block;
+    background: rgba(8, 169, 223, 0.05);
+}
+
+.gl-carselect-card__media img {
+    display: block;
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+    object-position: center;
+}
+
+.gl-carselect-card__mark {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    border: 1px solid var(--gl-border);
+    background: var(--gl-card);
+    color: transparent;
+}
+
+.gl-carselect-card:hover .gl-carselect-card__mark,
+.gl-carselect-card:focus-within .gl-carselect-card__mark {
+    border-color: var(--gl-brand);
+    background: var(--gl-brand);
+    color: #ffffff;
+}
+
+/* $$$$$ Step 2 opens with the first listed cabin already active, so the selected tile keeps its
+   brand ring, filled check and filled action while the pointer is anywhere on the page. */
+.gl-carselect-card.is-selected {
+    border-color: var(--gl-brand);
+    box-shadow: 0 0 0 2px rgba(8, 169, 223, 0.22), var(--gl-shadow-soft);
+}
+
+.gl-carselect-card.is-selected .gl-carselect-card__mark {
+    border-color: var(--gl-brand);
+    background: var(--gl-brand);
+    color: #ffffff;
+}
+
+.gl-carselect-card.is-selected .gl-carselect-card__cta {
+    background: var(--gl-brand);
+    color: #ffffff;
+}
+
+.gl-carselect-card.is-selected .gl-carselect-card__cta .gl-carselect-icon {
+    color: #ffffff;
+}
+
+/* $$$$$ Selection indicator, matched to the approved step-2 reference: an inactive cabin keeps the empty
+   ring, the active cabin shows the brand-filled checked square. The glyph must redeclare its own color,
+   because .gl-carselect-refresh-page .gl-carselect-icon (0,2,0) paints the icon span itself brand-on-brand
+   and inheritance from __mark can never win against a declaration on the child. */
+.grandlane-page.gl-carselect-refresh-page .gl-carselect-card__mark .gl-carselect-icon {
+    visibility: hidden;
+    color: #ffffff;
+}
+
+.grandlane-page.gl-carselect-refresh-page .gl-carselect-card:hover .gl-carselect-card__mark .gl-carselect-icon,
+.grandlane-page.gl-carselect-refresh-page .gl-carselect-card:focus-within .gl-carselect-card__mark .gl-carselect-icon {
+    visibility: visible;
+}
+
+.grandlane-page.gl-carselect-refresh-page .gl-carselect-card.is-selected .gl-carselect-card__mark {
+    border-radius: 11px;
+    border-color: var(--gl-brand);
+    background: var(--gl-brand);
+}
+
+.grandlane-page.gl-carselect-refresh-page .gl-carselect-card.is-selected .gl-carselect-card__mark .gl-carselect-icon {
+    visibility: visible;
+}
+
+.gl-carselect-card__badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 999px;
+    background: var(--gl-brand);
+    padding: 5px 11px;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.gl-carselect-card__badge .gl-carselect-icon {
+    color: #ffffff;
+}
+
+.gl-carselect-card__body {
+    display: block;
+    padding: 16px;
+}
+
+.gl-carselect-card__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+
+/* $$$$$ Intro block: cabin name, model line and specs. Reserving a screen-size-aware minimum height keeps
+   every tile in a row starting its feature list at the same offset, however many lines a long cabin name
+   needs, so neighbouring cards stay visually level. The three-up desktop tracks are the narrowest (two
+   title lines); the wider tablet and mobile tiles need one line plus the model line, so the reserved
+   height steps down with the breakpoints below. This height used to sit as an inline style on the markup,
+   which locked every viewport to 120px; it lives here so the breakpoints can actually take effect. */
+.grandlane-page .gl-carselect-card .gl-carselect-card__intro {
+    min-height: 120px;
+}
+
+.gl-carselect-card__names {
+    display: block;
+    min-width: 0;
+}
+
+.gl-carselect-card__class {
+    display: block;
+    color: var(--gl-ink);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+/* .gl-carselect-card__class {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+} */
+
+.gl-carselect-card__model {
+    display: block;
+    margin-top: 4px;
+    color: var(--gl-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.gl-carselect-card__price {
+    flex: 0 0 auto;
+    color: var(--gl-brand);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.gl-carselect-card__specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin-top: 14px;
+    color: var(--gl-muted);
+    font-size: 12px;
+}
+
+.gl-carselect-card__specs > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.gl-carselect-card__features {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--gl-border);
+}
+
+.gl-carselect-card__feature {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 7px;
+    color: var(--gl-ink-soft);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.gl-carselect-card__feature .gl-carselect-icon {
+    margin-top: 2px;
+}
+
+.gl-carselect-card__note {
+    display: block;
+    margin-top: 12px;
+    color: var(--gl-muted);
+    font-size: 11px;
+}
+
+.gl-carselect-card__details {
+    border-top: 1px solid var(--gl-border);
+    padding: 12px 16px 0;
+    color: var(--gl-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.gl-carselect-card__details ul {
+    margin: 0;
+    padding-left: 16px;
+}
+
+.gl-carselect-card__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    margin-top: auto;
+    border: 0;
+    border-top: 1px solid var(--gl-border);
+    background: rgba(8, 169, 223, 0.06);
+    padding: 0 18px;
+    color: var(--gl-brand-dark);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.gl-carselect-card__cta:hover,
+.gl-carselect-card__cta:focus {
+    background: var(--gl-brand);
+    color: #ffffff;
+}
+
+.gl-carselect-card__cta:hover .gl-carselect-icon,
+.gl-carselect-card__cta:focus .gl-carselect-icon {
+    color: #ffffff;
+}
+
+/* $$$$$ Standard band */
+.gl-carselect-standard {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-top: 30px;
+    border: 1px solid var(--gl-border);
+    border-radius: 18px;
+    background: var(--gl-card);
+    padding: 26px 30px;
+}
+
+.gl-carselect-standard__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--gl-brand-soft);
+}
+
+.gl-carselect-standard__copy {
+    min-width: 0;
+}
+
+.gl-carselect-standard h2 {
+    margin: 0;
+    color: var(--gl-ink);
+    font-size: 26px;
+    line-height: 1.2;
+}
+
+.gl-carselect-standard p {
+    max-width: 660px;
+    margin: 10px 0 0;
+    color: var(--gl-muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.gl-carselect-standard__trust {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+.gl-carselect-standard__trust-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gl-ink-soft);
+    line-height: 1.4;
+}
+
+/* $$$$$ Summary rail: sticky on desktop, flows under the cards below 1024px. */
+.gl-carselect-rail {
+    position: sticky;
+    top: 150px; /* $$$$$ Matches the page offset so the rail never parks under the fixed header. */
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--gl-border);
+    border-radius: 18px;
+    background: var(--gl-card);
+    box-shadow: var(--gl-shadow-soft);
+}
+
+.gl-carselect-rail__journey {
+    border-bottom: 1px solid var(--gl-border);
+    background: var(--gl-ink);
+    padding: 24px;
+    color: #ffffff;
+}
+
+/* $$$$$ Right-rail route map. Replaces the dark "Your journey" recap: the keyless Google embed sits at
+   the rail's top edge and inherits the rail's 18px radius through its overflow clip, so it needs no
+   corner rounding of its own. A soft brand tint shows while the iframe paints. */
+.gl-carselect-rail__map {
+    position: relative; /* $$$$$ Anchors the payload route summary chip over the map. */
+    background: var(--gl-brand-soft);
+}
+
+.gl-carselect-rail__map iframe,
+.gl-carselect-rail__map .gl-carselect-rail__map-canvas {
+    display: block;
+    width: 100%;
+    height: 190px;
+    border: 0;
+}
+
+/* $$$$$ The only distance/duration shown on the map. It renders the journey-bar payload, because the
+   Maps JS renderer suppresses Google's own route-info window that used to contradict the bar. */
+.gl-carselect-rail__map-meta {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: calc(100% - 24px);
+    border-radius: 10px;
+    background: rgba(15, 27, 38, 0.88);
+    padding: 8px 12px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    box-shadow: 0 6px 18px rgba(15, 27, 38, 0.24);
+    pointer-events: none; /* $$$$$ Never steals a drag from the map underneath. */
+}
+
+.gl-carselect-rail__journey-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.gl-carselect-rail__eyebrow {
+    color: var(--gl-brand-soft);
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+}
+
+.gl-carselect-rail__journey-head .gl-carselect-icon {
+    color: var(--gl-brand-soft);
+}
+
+.gl-carselect-rail__timeline {
+    position: relative;
+    margin-top: 20px;
+}
+
+.gl-carselect-rail__timeline-rail {
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 4px;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.gl-carselect-rail__stops {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding-left: 22px;
+}
+
+.gl-carselect-rail__stop {
+    position: relative;
+    min-width: 0;
+}
+
+.gl-carselect-rail__stop::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: -22px;
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--gl-brand-soft);
+    border-radius: 999px;
+    background: var(--gl-ink);
+}
+
+.gl-carselect-rail__label {
+    display: block;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.gl-carselect-rail__value {
+    display: block;
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.gl-carselect-rail__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+}
+
+.gl-carselect-rail__meta > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.gl-carselect-rail__meta .gl-carselect-icon {
+    color: var(--gl-brand-soft);
+}
+
+.gl-carselect-rail__body {
+    padding: 22px 24px 24px;
+}
+
+.gl-carselect-rail__selected {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.gl-carselect-rail__selected-copy {
+    min-width: 0;
+}
+
+.gl-carselect-rail__selected .gl-carselect-rail__label {
+    color: var(--gl-muted);
+}
+
+.gl-carselect-rail__selected-name {
+    margin: 4px 0 0;
+    color: var(--gl-ink);
+    font-size: 25px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.gl-carselect-rail__selected-name--empty {
+    color: var(--gl-muted);
+    font-size: 15px;
+    font-family: inherit;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.gl-carselect-rail__selected-price {
+    flex: 0 0 auto;
+    color: var(--gl-brand);
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.gl-carselect-rail__note {
+    margin: 8px 0 0;
+    color: var(--gl-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.gl-carselect-rail__passengers {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+    border-radius: 12px;
+    background: rgba(230, 248, 255, 0.7);
+    padding: 14px 16px;
+    font-size: 13px;
+}
+
+.gl-carselect-rail__passengers-label {
+    color: var(--gl-muted);
+}
+
+.gl-carselect-rail__passengers-value {
+    color: var(--gl-ink);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.gl-carselect-rail__included {
+    margin-top: 18px;
+    border-bottom: 1px solid var(--gl-border);
+    padding-bottom: 14px;
+}
+
+.gl-carselect-rail__included-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--gl-ink);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    cursor: pointer;
+    list-style: none;
+}
+
+.gl-carselect-rail__included-summary::-webkit-details-marker {
+    display: none;
+}
+
+.gl-carselect-rail__included[open] .gl-carselect-rail__included-summary .gl-carselect-icon {
+    transform: rotate(180deg);
+}
+
+.gl-carselect-rail__included-list {
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.gl-carselect-rail__included-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 9px;
+    color: var(--gl-ink-soft);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.gl-carselect-rail__included-list li .gl-carselect-icon {
+    margin-top: 2px;
+}
+
+.gl-carselect-rail__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 52px;
+    margin-top: 22px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--gl-brand);
+    padding: 0 22px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.gl-carselect-rail__cta .gl-carselect-icon {
+    color: #ffffff;
+}
+
+.gl-carselect-rail__cta:hover,
+.gl-carselect-rail__cta:focus {
+    background: var(--gl-brand-dark);
+    color: #ffffff;
+}
+
+.gl-carselect-rail__cta--pending,
+.gl-carselect-rail__cta--pending:hover,
+.gl-carselect-rail__cta--pending:focus {
+    background: rgba(8, 169, 223, 0.15);
+    color: var(--gl-brand-dark);
+    cursor: not-allowed;
+}
+
+.gl-carselect-rail__cta--pending .gl-carselect-icon {
+    color: var(--gl-brand-dark);
+}
+
+.gl-carselect-rail__secure {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin: 16px 0 0;
+    color: var(--gl-muted);
+    font-size: 12px;
+    line-height: 1.4;
+    text-align: center;
+}
+
+/* $$$$$ Empty state (no active ws_cars rows) */
+.gl-carselect-empty {
+    margin-top: 30px;
+    border: 1px dashed var(--gl-border);
+    border-radius: 18px;
+    background: var(--gl-card);
+    padding: 38px 30px;
+    text-align: center;
+}
+
+.gl-carselect-empty h2 {
+    margin: 0;
+    color: var(--gl-ink);
+    font-size: 26px;
+    line-height: 1.2;
+}
+
+.gl-carselect-empty p {
+    max-width: 520px;
+    margin: 12px auto 0;
+    color: var(--gl-muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.gl-carselect-empty__action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    margin-top: 20px;
+    border-radius: 999px;
+    background: var(--gl-brand);
+    padding: 0 24px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+}
+
+.gl-carselect-empty__action:hover,
+.gl-carselect-empty__action:focus {
+    background: var(--gl-brand-dark);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* $$$$$ Desktop rail geometry. Two jobs: keep the left column running its full height so the rail has room
+   to travel, and give the rail the tall route map from the reference without pushing its own content past
+   the fold. The rail is a column flex box exactly one viewport tall (the 150px parked offset plus a 20px
+   breathing gap), the booking body keeps its natural height, and the map is the only flexible child, so it
+   absorbs every leftover pixel: roughly 300px on a 785px laptop viewport and 520px on a 1000px one, which
+   matches the reference proportion instead of the previous fixed 190px. The map keeps a 200px floor and the
+   body never shrinks, so the selected cabin, the offer row and the step-3 button stay visible while the rail
+   is pinned; if a very short viewport or an expanded "What's included" leaves no room at all, the rail
+   scrolls itself instead of clipping the call to action. */
+@media (min-width: 1025px) {
+    .gl-carselect-rail {
+        display: flex;
+        flex-direction: column;
+        height: calc(100vh - 170px);
+        overflow-y: auto;
+    }
+
+    .gl-carselect-rail__map {
+        display: flex;
+        flex: 1 1 auto;
+        min-height: 200px;
+    }
+
+    .gl-carselect-rail__map iframe,
+    .gl-carselect-rail__map .gl-carselect-rail__map-canvas {
+        height: 100%;
+        min-height: 200px;
+    }
+
+    .gl-carselect-rail__body {
+        flex: 0 0 auto;
+    }
+}
+
+/* $$$$$ Tablet: single column with the summary rail flowing under the cards. */
+@media (max-width: 1024px) {
+    .gl-carselect-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+    }
+
+    .gl-carselect-rail {
+        position: static;
+        top: auto;
+    }
+
+    /* $$$$$ Tiles get wider once the rail drops below them, so the reserved intro height steps down. */
+    .grandlane-page .gl-carselect-card .gl-carselect-card__intro {
+        min-height: 108px;
+    }
+}
+
+/* $$$$$ Mobile: compact card rows. Both call-to-action controls are pinned to one geometry so they
+   can never drift by a few pixels when they share a row. */
+@media (max-width: 760px) {
+    .grandlane-page.gl-carselect-refresh-page {
+        padding-top: 118px; /* $$$$$ 107px fixed stack plus the same 11px gap, matching the shared hero offset. */
+        padding-bottom: 76px; /* $$$$$ Keeps the fixed step-3 bar from covering the rail's secure note or the footer. */
+    }
+
+    .gl-carselect-shell {
+        padding: 24px 0 54px;
+    }
+
+    .gl-carselect-back {
+        margin-bottom: 20px;
+    }
+
+    .gl-carselect-head {
+        align-items: flex-start;
+    }
+
+    .gl-carselect-title {
+        font-size: 31px;
+    }
+
+    .gl-carselect-subtitle {
+        font-size: 14px;
+    }
+
+    .gl-carselect-cards {
+        gap: 14px;
+        margin-top: 22px;
+    }
+
+    /* $$$$$ Two-up/one-up mobile tiles: one cabin-name line plus the model line is the common case. */
+    .grandlane-page .gl-carselect-card .gl-carselect-card__intro {
+        min-height: 96px;
+    }
+
+    .gl-carselect-card__tap {
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+    }
+
+    .gl-carselect-card__media {
+        flex: 0 0 116px;
+    }
+
+    .gl-carselect-card__media img {
+        height: 104px;
+    }
+
+    .gl-carselect-card__mark {
+        top: 8px;
+        right: 8px;
+        width: 22px;
+        height: 22px;
+    }
+
+    /* $$$$$ The 11px desktop radius would round a 22px mark into a plain circle, hiding the checked
+       square from the reference. Keep the selected badge a squircle at phone widths. */
+    .grandlane-page.gl-carselect-refresh-page .gl-carselect-card.is-selected .gl-carselect-card__mark {
+        border-radius: 8px;
+    }
+
+    .gl-carselect-card__badge {
+        top: 8px;
+        left: 8px;
+        padding: 4px 9px;
+        font-size: 10px;
+    }
+
+    .gl-carselect-card__body {
+        flex: 1 1 auto;
+        padding: 14px;
+    }
+
+    .gl-carselect-card__class {
+        font-size: 19px;
+    }
+
+    .gl-carselect-card__cta,
+    .gl-carselect-rail__cta {
+        min-height: 48px;
+        padding: 0 18px;
+        font-size: 14px;
+        line-height: 1.2;
+        box-sizing: border-box;
+    }
+
+    .gl-carselect-card__cta {
+        margin-top: 0;
+    }
+
+    .gl-carselect-card__details {
+        padding: 10px 14px 0;
+    }
+
+    .gl-carselect-standard {
+        padding: 22px 20px;
+    }
+
+    .gl-carselect-standard__trust {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gl-carselect-rail__journey,
+    .gl-carselect-rail__body {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .gl-carselect-rail__map iframe,
+    .gl-carselect-rail__map .gl-carselect-rail__map-canvas {
+        height: 170px;
+    }
+
+    /* $$$$$ Pin the single step-3 control to the bottom of the viewport on phones so the visitor can
+       continue without scrolling the whole rail into view. fixed (not sticky bottom) is required
+       because .gl-carselect-rail is overflow:hidden, which would otherwise make the rail the sticky
+       scrollport and defeat bottom-sticking. The page's 76px bottom padding keeps the bar clear of the
+       rail's secure note and the footer. */
+    .gl-carselect-rail__cta {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 60;
+        margin: 0;
+        border-radius: 0;
+        min-height: 56px;
+        padding-bottom: env(safe-area-inset-bottom);
+        box-shadow: 0 -12px 30px rgba(28, 74, 98, 0.16);
+    }
+
+    /* $$$$$ Lift the shared floating contact controls clear of that bar. .whatsappdesk sits at bottom:
+       20px and #main-div at bottom: 100px in css/home-figma-test.css, which puts both of them on top of
+       the step-3 bar on phones; the WhatsApp shortcut in particular landed straight across its label.
+       The pair keeps its 25px spacing and its right-hand edge, and the safe-area inset is added because
+       the bar itself grows into it, so on notched handsets the buttons ride above the taller bar too.
+       Scoped to this page so every other template keeps its current placement. */
+    .grandlane-page.gl-carselect-refresh-page .whatsappdesk {
+        bottom: calc(72px + env(safe-area-inset-bottom));
+    }
+
+    .grandlane-page.gl-carselect-refresh-page #main-div {
+        bottom: calc(152px + env(safe-area-inset-bottom));
+    }
+}
+
+/* $$$$$ Small phones: stack everything, keep one content edge. */
+@media (max-width: 540px) {
+    .gl-carselect-journey__inner {
+        gap: 8px 14px;
+        padding: 14px 0;
+        font-size: 13px;
+    }
+
+    .gl-carselect-journey__rule {
+        display: none;
+    }
+
+    .gl-carselect-title {
+        font-size: 27px;
+    }
+
+    .gl-carselect-card__tap {
+        flex-direction: column;
+    }
+
+    .gl-carselect-card__media {
+        flex: none;
+    }
+
+    .gl-carselect-card__media img {
+        height: 148px;
+    }
+
+    /* $$$$$ Single full-width tile per row on the smallest phones keeps the reserved block tightest. */
+    .grandlane-page .gl-carselect-card .gl-carselect-card__intro {
+        min-height: 88px;
+    }
+
+    .gl-carselect-standard {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .gl-carselect-standard__trust {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gl-carselect-standard h2 {
+        font-size: 22px;
+    }
+
+    .gl-carselect-rail__selected-name {
+        font-size: 22px;
+    }
+}
