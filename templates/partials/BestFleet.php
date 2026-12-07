@@ -13,7 +13,8 @@
                 <h3><?php echo $car['title_class'] ?></h3>
                 <h5><?php echo $car['title'] ?></h5>
                 <div class="fleet-car">
-                <img src="<?= $GLOBALS['carurl'].$car['image']; ?>" class="img-fluid" alt="grandlanetransfer"/> </div>
+                <img src="<?= $GLOBALS['carurl'].$car['image']; ?>" width="230" 
+     height="143" loading="lazy" class="img-fluid" alt="Grandlane Transfer Company Fleets"/> </div>
                 <a class="btn-orange" href="<?= $GLOBALS['defaultLinks']['booknow']; ?>">Book now </a>
               </div>
             </div>                         

@@ -11,12 +11,12 @@
 
 <meta name="ahrefs-site-verification" content="ece393dcb8e62c70833e93dc64c15df9b988c10ee35023268cb07763313198ad">
 
-<!-- Global site tag (gtag.js) - Google Ads: 10878530031 --> <script defer src="https://www.googletagmanager.com/gtag/js?id=AW-10878530031" rel="preload" as="script"></script> <script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'AW-10878530031'); </script> 
+<!-- Global site tag (gtag.js) - Google Ads: 10878530031 --> <script async src="https://www.googletagmanager.com/gtag/js?id=AW-10878530031"></script> <script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'AW-10878530031'); </script> 
 <meta name="ahrefs-site-verification" content="ece393dcb8e62c70833e93dc64c15df9b988c10ee35023268cb07763313198ad">
 
 
 <!-- Google tag (gtag.js) -->
-<script defer src="https://www.googletagmanager.com/gtag/js?id=UA-228877255-1"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-228877255-1"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -26,7 +26,7 @@
 </script>
 
 <!-- Google tag (gtag.js) -->
-<script defer src="https://www.googletagmanager.com/gtag/js?id=G-S453KM4B3M"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-S453KM4B3M"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -72,11 +72,4 @@ function gtag_report_conversion(url) {
 </script>
 
 
-<link rel="dns-prefetch" href="https://www.googletagmanager.com/">
-<link rel="preconnect" href="https://www.google.com">
-<link rel="preconnect" href="https://www.googleapis.com">
-<link rel="preconnect" href="https://cse.google.com">
-<link rel="preconnect" href="https://stats.g.doubleclick.net">
-<link rel="preconnect" href="https://www.google.co.in">
-<link rel="preconnect" href="https://clients1.google.com">
-<link rel="preconnect" href="https://cse.google.com">
+

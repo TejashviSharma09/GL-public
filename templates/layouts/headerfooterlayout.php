@@ -12,6 +12,7 @@
 
 <meta name="robots" content="index, follow">
 
+
     <?=$this->section('meta')?>   
 
     <?=$this->section('title')?>    

@@ -16,7 +16,7 @@ $this->layout('layouts/refreshlayout'); // $$$$$ Staged city errors reuse the is
 <?php $this->push('csshead'); ?>
 <!-- $$$$$ Reuse established refresh styles on the dedicated city-detail 404. -->
 <link href="<?= $GLOBALS['weburl']; ?>css/bootstrap.min.css" rel="stylesheet" type="text/css">
-<link href="<?= $GLOBALS['weburl']; ?>css/home-figma-test.css?v=20261121-mobile-nav-1" rel="stylesheet" type="text/css"><!-- $$$$$ Load shared mobile booking and slider-control fixes. -->
+<link href="<?= $GLOBALS['weburl']; ?>css/home-figma-test.css?v=20260822-mobile-slider-controls-2" rel="stylesheet" type="text/css"><!-- $$$$$ Load shared mobile booking and slider-control fixes. -->
 <link href="<?= $GLOBALS['weburl']; ?>css/airport-refresh-test.css?v=20260815-airport-pricing-1" rel="stylesheet" type="text/css">
 <link href="<?= $GLOBALS['weburl']; ?>css/city-refresh-test.css?v=20260815-city-refresh-1" rel="stylesheet" type="text/css"><!-- $$$$$ Share the isolated detail visual treatment on its dedicated 404. -->
 <?php $this->end(); ?>
@@ -32,4 +32,4 @@ $this->layout('layouts/refreshlayout'); // $$$$$ Staged city errors reuse the is
 <!-- $$$$$ Load only the shared navigation dependencies required by the staged error shell. -->
 <script src="<?= $GLOBALS['weburl']; ?>js/jquery-1.11.1.min.js"></script><script src="<?= $GLOBALS['weburl']; ?>js/popper.min.js"></script><script src="<?= $GLOBALS['weburl']; ?>js/bootstrap.min.js"></script>
 <?php $this->end(); ?>
-<?php $this->push('afterscriptsbottom'); ?><script src="<?= $GLOBALS['weburl']; ?>js/home-figma-test.js?v=20260822-image-fallback-1"></script><!-- $$$$$ Load the shared refreshed-page image fallback. --><?php $this->end(); ?>
+<?php $this->push('afterscriptsbottom'); ?><script src="<?= $GLOBALS['weburl']; ?>js/home-figma-test.js?v=20260810-home-figma-test-2"></script><?php $this->end(); ?>

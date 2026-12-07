@@ -54,6 +54,7 @@
 	$fleetRefreshInvalidPath = $fleetRefreshRouteRequested && ($fleetRefreshLocalized ? !$fleetRefreshLanguageValid : false);
 	$fleetRefreshInvalidPath = $fleetRefreshInvalidPath || ($fleetRefreshRouteRequested && count($requestParts) !== $fleetRefreshExpectedParts);
 	$fleetRefreshLang = $fleetRefreshLocalized && $fleetRefreshLanguageValid ? $requestParts[0] : $CCpu->mainLang;
+	
 	// $$$$$ Impressum is a static legal page outside ws_cpu, so resolve its own isolated namespace.
 	$impressumRefreshRouteNames = ['impressum', 'impressum.php'];
 	$impressumRefreshRouteRequested = in_array($requestParts[0] ?? '', $impressumRefreshRouteNames, true) || in_array($requestParts[1] ?? '', $impressumRefreshRouteNames, true);
@@ -63,6 +64,8 @@
 	$impressumRefreshInvalidPath = $impressumRefreshRouteRequested && ($impressumRefreshLocalized ? !$impressumRefreshLanguageValid : false);
 	$impressumRefreshInvalidPath = $impressumRefreshInvalidPath || ($impressumRefreshRouteRequested && count($requestParts) !== $impressumRefreshExpectedParts);
 	$impressumRefreshLang = $impressumRefreshLocalized && $impressumRefreshLanguageValid ? $requestParts[0] : $CCpu->mainLang;
+	
+	
 	// $$$$$ Capture the complete carselect staging namespace so invalid languages and extra segments receive the isolated 404.
 	$carselectRefreshRouteRequested = in_array($requestParts[0] ?? '', $carselectRefreshRouteNames, true) || in_array($requestParts[1] ?? '', $carselectRefreshRouteNames, true);
 	$carselectRefreshLanguageValid = in_array($requestParts[0] ?? '', $CCpu->langkeys, true);
@@ -314,7 +317,7 @@
 		echo $return;
 		exit;
 	}
-
+	
 	// $$$$$ Carselect staging renders the refreshed booking step 2 on a dedicated review URL while /select-car/ keeps its live renderer.
 	if ($carselectRefreshRouteRequested) {
 		$CCpu->lang=$carselectRefreshLang;
@@ -522,3 +525,4 @@
 	die;	 
 
 ?>
+

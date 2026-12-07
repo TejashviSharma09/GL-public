@@ -95,6 +95,9 @@ $this->insert('partials/faq',['faq_type'=>'service','page_data'=>$page_data]) ?>
     <script type="text/javascript" src="<?= $GLOBALS['weburl']; ?>js/slick.js" as="script" ></script> 
 
     <script type="text/javascript" src="<?= $GLOBALS['weburl']; ?>js/custom.js" as="script" ></script>
+    
+    <script> console.log('services') </script>
+
 
 <?php $this->end() ?>
 

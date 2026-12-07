@@ -28,7 +28,7 @@ global $pageData,$CCpu,$Main,$Db,$Main,$templates,$defaultLinks;
 
 
 
-<link rel="shortcut icon" href="images/favicon.png" />
+
 
 
 
@@ -464,6 +464,8 @@ global $pageData,$CCpu,$Main,$Db,$Main,$templates,$defaultLinks;
     <script type="text/javascript" src="<?= $GLOBALS['weburl']; ?>js/slick.js" as="script"  ></script> 
 
     <script type="text/javascript" src="<?= $GLOBALS['weburl']; ?>js/custom.js" as="script"  ></script>
+    
+    <script> console.log('destinations') </script>
 
 <?php $this->end() ?>
 

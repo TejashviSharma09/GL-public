@@ -471,22 +471,6 @@
 
         var openMobileNav = document.querySelector(".gl-nav--new.is-open");
         if (openMobileNav) {
-            var activeMenuToggle = document.querySelector('.gl-menu-toggle[aria-expanded="true"]');
-            closeHomeMobileMenu(openMobileNav, activeMenuToggle);
-            if (activeMenuToggle && typeof activeMenuToggle.focus === "function") {
-                activeMenuToggle.focus();
-            }
-        }
-    });
-
-    // $$$$$ Desktop widths show the wide navigation, so never leave the mobile panel stuck open after a resize or rotation.
-    window.addEventListener("resize", function () {
-        if (window.innerWidth <= 1180) {
-            return;
-        }
-
-        var openMobileNav = document.querySelector(".gl-nav--new.is-open");
-        if (openMobileNav) {
             closeHomeMobileMenu(openMobileNav, document.querySelector('.gl-menu-toggle[aria-expanded="true"]'));
         }
     });

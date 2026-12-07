@@ -24,7 +24,7 @@
           <div class="col-lg-3 col-md-3 col-12 mb-4 imgCaptcha">
               <label>Image Captcha    </label>
               <input class="form-control" type="text" name="captcha" id="captcha">
-              <img id="captcha_img" src="<?= $GLOBALS['weburl']; ?>captcha.php">
+              <img id="captcha_img" src="<?= $GLOBALS['weburl']; ?>captcha.php" width="80" height="40" loading="eager">
               <a href="#" onclick="document.getElementById('captcha_img').src='<?= $GLOBALS['weburl']; ?>captcha.php?img=' + Math.random(); return false">Reload </br> Captcha</a>
           </div>
          <div class="col-lg-2 col-md-2 col-12">

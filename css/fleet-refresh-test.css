@@ -453,7 +453,7 @@
 .gl-fleet-cta h2 {
     max-width: 720px;
     margin: 0 auto;
-    color: #ffffff;
+    color: #ffffff !important;
     font-family: "Cormorant Garamond", "Playfair Display", serif;
     font-size: 46px;
     font-weight: 600;

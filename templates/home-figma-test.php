@@ -375,7 +375,7 @@ $this->insert('partials/meta/meta', ['page_data' => $homeMetaData, 'image' => $G
 <link href="<?= $GLOBALS['weburl']; ?>css/bootstrap.min.css" rel="stylesheet" type="text/css" />
 <link href="<?= $GLOBALS['weburl']; ?>css/intlTelInput.css" rel="stylesheet" type="text/css" />
     <?php /* $$$$$ Cache-bust the home booking Places dropdown enhancement while the test page is under active development. */ ?>
-    <link href="<?= $GLOBALS['weburl']; ?>css/home-figma-test.css?v=20261121-mobile-nav-1" rel="stylesheet" type="text/css" /><!-- $$$$$ Cache-bust the local gallery conversion. -->
+    <link href="<?= $GLOBALS['weburl']; ?>css/home-figma-test.css?v=20260905-local-gallery-1" rel="stylesheet" type="text/css" /><!-- $$$$$ Cache-bust the local gallery conversion. -->
 <link rel="preload" href="https://grandlanetransfer.com/css/datetimepicker/jquery.datetimepicker.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://grandlanetransfer.com/css/datetimepicker/jquery.datetimepicker.css"></noscript>
 <?php $this->end(); ?>

@@ -123,6 +123,8 @@ $this->insert('partials/meta/meta',['page_data'=>$page_data,'image'=>$GLOBALS['u
     <script data-cfasync="false" data-no-optimize="1" data-pagespeed-no-defer type="text/javascript" src="<?= $GLOBALS['weburl']; ?>js/slick.js"></script> 
 
     <script data-cfasync="false" data-no-optimize="1" data-pagespeed-no-defer type="text/javascript" src="<?= $GLOBALS['weburl']; ?>js/custom.js"></script>
+    
+    <script> console.log('footercity') </script>
 
 <?php $this->end() ?>
 

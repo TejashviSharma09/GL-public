@@ -1,4 +1,4 @@
-	<script type="text/javascript" src="<?php echo $GLOBALS['weburl']; ?>js/blocks.js" ></script>
+	<script type="text/javascript" src="<?php echo $GLOBALS['weburl']; ?>js/blocks.js" defer ></script>
 	<script type="text/javascript">
 		function getDate() {
 			  var today = new Date();
@@ -1050,5 +1050,5 @@
 	</script>
  
 	<div class="hidden" id="map_canvas"></div>
-<script defer type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=<?= $GLOBALS['googleapi'] ?>&libraries=places&callback=initAutocompletePickup&language=<?= $GLOBALS['CCpu']->lang; ?>" ></script>	
+<script defer type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=<?= $GLOBALS['googleapi'] ?>&libraries=places&callback=initAutocompletePickup&language=<?= $GLOBALS['CCpu']->lang; ?>&loading=async"></script>
 	

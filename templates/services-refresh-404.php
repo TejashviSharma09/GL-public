@@ -26,7 +26,7 @@ $this->layout('layouts/refreshlayout'); // $$$$$ Reuse the isolated refresh docu
 <?php $this->push('csshead'); ?>
 <!-- $$$$$ Reuse the existing refresh design assets for a consistent staged error page. -->
 <link href="<?= $GLOBALS['weburl']; ?>css/bootstrap.min.css" rel="stylesheet" type="text/css">
-<link href="<?= $GLOBALS['weburl']; ?>css/home-figma-test.css?v=20261121-mobile-nav-1" rel="stylesheet" type="text/css"><!-- $$$$$ Load shared mobile booking and slider-control fixes. -->
+<link href="<?= $GLOBALS['weburl']; ?>css/home-figma-test.css?v=20260822-mobile-slider-controls-2" rel="stylesheet" type="text/css"><!-- $$$$$ Load shared mobile booking and slider-control fixes. -->
 <link href="<?= $GLOBALS['weburl']; ?>css/airport-refresh-test.css?v=20260815-airport-pricing-1" rel="stylesheet" type="text/css">
 <?php $this->end(); ?>
 
@@ -51,5 +51,5 @@ $this->layout('layouts/refreshlayout'); // $$$$$ Reuse the isolated refresh docu
 <?php $this->end(); ?>
 
 <?php $this->push('afterscriptsbottom'); ?>
-<script src="<?= $GLOBALS['weburl']; ?>js/home-figma-test.js?v=20260822-image-fallback-1"></script><!-- $$$$$ Reuse menu interaction behavior and the shared refreshed-page image fallback. -->
+<script src="<?= $GLOBALS['weburl']; ?>js/home-figma-test.js?v=20260810-home-figma-test-2"></script><!-- $$$$$ Reuse menu interaction behavior. -->
 <?php $this->end(); ?>

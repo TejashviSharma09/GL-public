@@ -4,10 +4,10 @@ $glHeroVideoUrl = (string) ($GLOBALS['grandlane_home_hero_video'] ?? ($GLOBALS['
 $glHeroVideoPoster = (string) ($GLOBALS['grandlane_home_hero_poster'] ?? '');
 $glHeroImageDirectory = dirname(__DIR__, 3) . '/images/';
 $glHeroImageBaseUrl = ($GLOBALS['weburl'] ?? '/') . 'images/';
-$glHeroDesktopFilename = is_file($glHeroImageDirectory . 'grandlane-transfer-home-banner-desktop.png')
-    ? 'grandlane-transfer-home-banner-desktop.png'
+$glHeroDesktopFilename = is_file($glHeroImageDirectory . 'grandlane-transfer-home-banner-desktop.webp')
+    ? 'grandlane-transfer-home-banner-desktop.webp'
     : 'grandlane-transfer-chauffeur-service-common-banner.png';
-$glHeroMobileFilename = 'grandlane-transfer-home-banner-mobile.png';
+$glHeroMobileFilename = 'grandlane-transfer-home-banner-mobile.webp';
 $glHasMobileHeroImage = is_file($glHeroImageDirectory . $glHeroMobileFilename);
 ?>
 <section class="gl-hero" id="top">

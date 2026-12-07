@@ -634,7 +634,8 @@
     margin: 0 auto;
 }
 .innerbanner.sticky {
-    top: 0;
+/*    top: 0; */
+position: relative;
 }
 .innerbanner.sticky h1 {
     margin: 0 18px 10px !important;

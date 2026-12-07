@@ -1358,11 +1358,11 @@
 
 
 
-     <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css?v=<?php echo rand(); ?>">
+     <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
 
   
 
-  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js" as="script"></script>
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js" defer></script>
 
   
 

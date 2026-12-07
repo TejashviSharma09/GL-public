@@ -20,7 +20,7 @@ $this->layout('layouts/homelayout', ['title' => 'User Profile'])
 
 <?php $this->push('csshead') ?>
 
-<link rel="shortcut icon"  as="preload" media="all" async="async" href="images/favicon.svg" />
+
 
 <link href="<?php echo $GLOBALS['weburl']; ?>css/bootstrap.min.css" as="preload" media="all" async="async" rel="stylesheet" type="text/css" />
 
@@ -80,44 +80,46 @@ $this->layout('layouts/homelayout', ['title' => 'User Profile'])
  
 
 <?php $this->insert('partials/RatedHome') ?>  
+<?php $this->insert('partials/HomeAbout') ?>
 
-<?php $this->insert('partials/whygrandland') ?>  
+
 
 <?php $this->insert('partials/topAirport',['topairport'=>$topairport]) ?>
 
 
 <?php $this->insert('partials/homeservice') ?>       
 
+<?php $this->insert('partials/BestFleet',['cars'=>$cars]) ?>    
 
-
-<?php $this->insert('partials/HomeAbout') ?> 
+<?php $this->insert('partials/whygrandland') ?>  
+ 
 
 <?php $this->insert('partials/videohome') ?> 
 
   <!-- Simple Booking Process -->
 <div class="simple-booking-process clearfix">
 	 <div class="container">
-		 <h2>Simple Booking Process</h2>
+		 <h2><?=$GLOBALS['ar_define_langterms']['MSG_ALL_SIMPLEBOOKINGPROCESS']?></h2>
 		<div class="book-txt">A Service Designed With Simplicity in Mind</div>
 		
 		<div class="row">
 		   <div class="col-lg-4 col-md-4 col-12">
 			   <div class="how-it-works-item clearfix">
-				   <center><img src="<?= $GLOBALS['weburl']; ?>images/book_illustration.png" alt="Swiss Private Limousine Transfer Service" class="img-fluid"/></center>
+				   <center><img src="<?= $GLOBALS['weburl']; ?>images/book_illustration.png" alt="Step 1- Book Your Limousine Transfer Service" width="81" height="70" loading="lazy" class="img-fluid"/></center>
 				   <h3><span>1</span><?=$GLOBALS['ar_define_langterms']['MSG_ALL_BYC']?></h3>
 <!--				   <p>Using our intuitive online booking system you can book your transfer from the comfort of your home, in a matter of minutes!</p>-->
 			   </div>
 			</div>
 			<div class="col-lg-4 col-md-4 col-12">
 			   <div class="how-it-works-item clearfix">
-				   <center><img src="<?= $GLOBALS['weburl']; ?>images/pickup_illustration.png" alt="Private AIrport Pickup and Drop-off" class="img-fluid"/></center>
+				   <center><img src="<?= $GLOBALS['weburl']; ?>images/pickup_illustration.png" alt="Step 2 - Meet Your Chauffeur"  width="81" height="70" loading="lazy"  class="img-fluid"/></center>
 				   <h3><span>2</span><?=$GLOBALS['ar_define_langterms']['MSG_ALL_MYC']?></h3>
 <!--				   <p>On the day of your transfer, your driver will be waiting for you at the pick-up spot you specified.</p>-->
 			   </div>
 			</div>
 			<div class="col-lg-4 col-md-4 col-12">
 			   <div class="how-it-works-item clearfix">
-				   <center><img src="<?= $GLOBALS['weburl']; ?>images/relax_illustration.png" alt="Enjoy Your Private Journey" class="img-fluid"/></center>
+				   <center><img src="<?= $GLOBALS['weburl']; ?>images/relax_illustration.png" alt="Step 3- Enjoy Your Private Journey" width="81" height="70" loading="lazy"  class="img-fluid"/></center>
 	<h3><span>3</span><?=$GLOBALS['ar_define_langterms']['MSG_ALL_EYJ']?></h3>
 <!--				   <p>Your driver drops you off at desired location and brings you right at the start of your vacation.</p>-->
 			   </div>
@@ -126,7 +128,7 @@ $this->layout('layouts/homelayout', ['title' => 'User Profile'])
 	</div>	 
 </div>
 
-<?php $this->insert('partials/BestFleet',['cars'=>$cars]) ?>       
+   
 
 <!-- Testimonials Section – White Background -->
 <section class="testimonialHome clearfix">
@@ -199,6 +201,11 @@ $this->layout('layouts/homelayout', ['title' => 'User Profile'])
     "addressRegion": "Zurich",
     "postalCode": "8302",
     "addressCountry": "CH"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 47.4560853,
+    "longitude": 8.5853153
   },
   "telephone": "+41 78 828 58 35",
   "email": "info@grandlanetransfer.com",

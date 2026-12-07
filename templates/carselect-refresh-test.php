@@ -32,7 +32,7 @@ $this->layout('layouts/refreshlayout'); // $$$$$ Dedicated refresh layout keeps 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link href="<?= $GLOBALS['weburl']; ?>css/bootstrap.min.css" rel="stylesheet" type="text/css">
-<link href="<?= $GLOBALS['weburl']; ?>css/home-figma-test.css?v=20261121-mobile-nav-1" rel="stylesheet" type="text/css">
+<link href="<?= $GLOBALS['weburl']; ?>css/home-figma-test.css?v=20260927-destinations-wrap-1" rel="stylesheet" type="text/css">
 <link href="<?= $GLOBALS['weburl']; ?>css/carselect-refresh-test.css?v=20261014-route-map-1" rel="stylesheet" type="text/css">
 <?php $this->end(); ?>
 

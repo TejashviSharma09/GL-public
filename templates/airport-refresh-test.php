@@ -35,7 +35,7 @@ $this->layout('layouts/refreshlayout'); // $$$$$ Avoid changing the shared layou
 <link href="<?= $GLOBALS['weburl']; ?>css/intlTelInput.css" rel="stylesheet" type="text/css" />
 <link rel="preload" href="<?= $GLOBALS['weburl']; ?>css/datetimepicker/jquery.datetimepicker.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="<?= $GLOBALS['weburl']; ?>css/datetimepicker/jquery.datetimepicker.css"></noscript>
-<link href="<?= $GLOBALS['weburl']; ?>css/home-figma-test.css?v=20261121-mobile-nav-1" rel="stylesheet" type="text/css" /><!-- $$$$$ Load the inner-banner overlay without a stale frosty white fade. -->
+<link href="<?= $GLOBALS['weburl']; ?>css/home-figma-test.css?v=20260831-inner-hero-overlay-1" rel="stylesheet" type="text/css" /><!-- $$$$$ Load the inner-banner overlay without a stale frosty white fade. -->
 <!-- $$$$$ Bust cached airport CSS after normalizing legacy price-table colors. -->
     <link href="<?= $GLOBALS['weburl']; ?>css/airport-refresh-test.css?v=20260829-common-inner-banner-1" rel="stylesheet" type="text/css" /><!-- $$$$$ Bust cached inner-hero sizing for the shared 1455x650 banner. -->
 <?php $this->end(); ?>

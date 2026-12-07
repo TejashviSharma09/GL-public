@@ -49,7 +49,7 @@ class controller
 		// $$$$$ REFRESH PRODUCTION CONTEXT START
 		// Production refresh actions retain their CPU template names, so establish
 		// the rendering context before preloading their shared navigation data.
-		$productionRefreshTemplates = ['home', 'airport', 'services', 'destinations', 'morecity', 'footercity', 'intercity', 'carselect', ]; // $$$$$ Booking step 2 joins the refreshed production renderers.
+		$productionRefreshTemplates = ['home', 'airport', 'services', 'destinations', 'morecity', 'footercity', 'intercity', "carselect", "ourfleet"]; // $$$$$ Booking step 2 joins the refreshed production renderers.
 		$this->refreshProductionMode = GRANDLANE_REFRESH_ENABLED
 			&& in_array((string) ($pageData['template'] ?? ''), $productionRefreshTemplates, true);
 		// $$$$$ REFRESH LEGACY SHARED SHELL START
@@ -108,8 +108,7 @@ class controller
 				$groups[$key]['airports'][] = ['title' => (string) ($airport['title'] ?? ''), 'url' => $url];
 			}
 		}
-		$GLOBALS['refreshAirportGroups'] = array_values(array_filter($groups, static function (array $group): bool {
-			return !empty($group['airports']); }));
+		$GLOBALS['refreshAirportGroups'] = array_values(array_filter($groups, static function (array $group): bool { return !empty($group['airports']); }));
 
 		$baseUrl = rtrim((string) ($GLOBALS['weburl'] ?? ''), '/');
 		$servicePageId = (int) ($GLOBALS['writelink']['service'] ?? 32);
@@ -869,7 +868,7 @@ class controller
 			['title' => 'title3', 'body' => 'text3', 'image' => 'text4_file', 'alt' => 'text4_file_alt'],
 			['title' => '', 'body' => 'text4', 'image' => '', 'alt' => ''],
 		];
-		foreach ($definitions as $definition) {
+			foreach ($definitions as $definition) {
 			$body = trim((string) ($service[$definition['body']] ?? ''));
 			if ($body === '') {
 				continue;
@@ -902,8 +901,7 @@ class controller
 			$airport['url'] = $this->buildAirportRefreshUrl((string) ($airport['airport_cpu'] ?? '')); // $$$$$ Top-airport cards use localized named refresh URLs on staged pages.
 		}
 		unset($airport);
-		$topAirports = array_values(array_filter($topAirports, static function (array $airport): bool {
-			return !empty($airport['url']); }));
+		$topAirports = array_values(array_filter($topAirports, static function (array $airport): bool { return !empty($airport['url']); }));
 
 		$relatedServices = $this->cdb->getall("SELECT a.id, a.title__ AS title, a.text__ AS text, a.text1_file, a.text1_file_alt, cpu.cpu AS service_cpu FROM ws_services AS a LEFT JOIN ws_cpu AS cpu ON cpu.page_id=" . (int) ($GLOBALS['writelink']['service'] ?? 32) . " AND cpu.elem_id=a.id AND cpu.lang='" . $safeLang . "' WHERE a.active='1' AND a.id!=" . $serviceId . " ORDER BY a.sort DESC, a.id DESC LIMIT 8");
 		foreach ($relatedServices as &$relatedService) {
@@ -911,8 +909,7 @@ class controller
 			$relatedService['image_url'] = !empty($relatedService['text1_file']) ? $GLOBALS['uploadserviceurl'] . $relatedService['text1_file'] : '';
 		}
 		unset($relatedService);
-		$relatedServices = array_values(array_filter($relatedServices, static function (array $relatedService): bool {
-			return !empty($relatedService['url']); }));
+		$relatedServices = array_values(array_filter($relatedServices, static function (array $relatedService): bool { return !empty($relatedService['url']); }));
 
 		$heroFile = '';
 		foreach (['image', 'text1_file', 'text2_file', 'text3_file', 'text4_file'] as $imageField) {
@@ -1273,8 +1270,7 @@ class controller
 			$city['image_alt'] = (string) (($city['text1_file_alt'] ?? '') ?: (($city['text2_file_alt'] ?? '') ?: (($city['text3_file_alt'] ?? '') ?: (($city['text4_file_alt'] ?? '') ?: ($city['title'] ?? '')))));
 		}
 		unset($city);
-		$cities = array_values(array_filter($cities, static function (array $record): bool {
-			return !empty($record['url']) && !empty($record['production_url']); }));
+		$cities = array_values(array_filter($cities, static function (array $record): bool { return !empty($record['url']) && !empty($record['production_url']); }));
 
 		$intercities = $this->cdb->getall("SELECT a.id, a.title__ AS title, a.preview__ AS preview, a.text__ AS text, a.image, a.text1_file, a.text1_file_alt, cpu.cpu AS production_cpu FROM ws_inridecities AS a INNER JOIN ws_cpu AS cpu ON cpu.page_id=" . $intercityPageId . " AND cpu.elem_id=a.id AND cpu.lang='" . $safeLang . "' AND TRIM(cpu.cpu)<>'' WHERE a.active='1' ORDER BY a.sort DESC, a.id DESC");
 		foreach ($intercities as &$intercity) {
@@ -1286,8 +1282,7 @@ class controller
 			$intercity['image_alt'] = (string) (($intercity['text1_file_alt'] ?? '') ?: ($intercity['title'] ?? ''));
 		}
 		unset($intercity);
-		$intercities = array_values(array_filter($intercities, static function (array $record): bool {
-			return !empty($record['url']) && !empty($record['production_url']); })); // $$$$$ Omit route cards that lack a localized named URL instead of exposing numeric fallbacks.
+		$intercities = array_values(array_filter($intercities, static function (array $record): bool { return !empty($record['url']) && !empty($record['production_url']); })); // $$$$$ Omit route cards that lack a localized named URL instead of exposing numeric fallbacks.
 
 		$services = $this->cdb->getall("SELECT a.id, a.title__ AS title, a.preview__ AS preview, a.text__ AS text, a.image, a.text1_file, a.text1_file_alt, cpu.cpu AS production_cpu FROM ws_services AS a INNER JOIN ws_cpu AS cpu ON cpu.page_id=" . $servicePageId . " AND cpu.elem_id=a.id AND cpu.lang='" . $safeLang . "' AND TRIM(cpu.cpu)<>'' WHERE a.active='1' ORDER BY a.sort DESC, a.id DESC");
 		foreach ($services as &$service) {
@@ -1299,8 +1294,7 @@ class controller
 			$service['image_alt'] = (string) (($service['text1_file_alt'] ?? '') ?: ($service['title'] ?? ''));
 		}
 		unset($service);
-		$services = array_values(array_filter($services, static function (array $record): bool {
-			return !empty($record['url']) && !empty($record['production_url']); }));
+		$services = array_values(array_filter($services, static function (array $record): bool { return !empty($record['url']) && !empty($record['production_url']); }));
 		$seo = $this->getCitiesRefreshSeoData($page, $cities, $intercities, $services);
 
 		return [
@@ -1429,8 +1423,7 @@ class controller
 
 		$cars = $this->cdb->getall("SELECT a.image, a.minimum_price, a.category_id, a.class_id, a.capacity, a.luggage, a.title__ AS title, a.text__ AS text, a.id, b.title__ AS title_category, c.title__ AS title_class FROM ws_cars a LEFT JOIN ws_lists_elements b ON a.category_id=b.id LEFT JOIN ws_lists_elements c ON a.class_id=c.id WHERE a.active=1 ORDER BY a.sort DESC");
 		$faqs = $this->cdb->getall("SELECT id, title__ AS title, text__ AS text FROM ws_faq WHERE active='1' AND faq_title=" . $cityId . " AND page_type='city' ORDER BY sort DESC, id ASC");
-		$faqs = array_values(array_filter($faqs, static function (array $faq): bool {
-			return trim(strip_tags((string) ($faq['title'] ?? ''))) !== '' && trim(strip_tags((string) ($faq['text'] ?? ''))) !== ''; })); // $$$$$ Visible FAQ rows and FAQPage schema share the same non-empty localized record set.
+		$faqs = array_values(array_filter($faqs, static function (array $faq): bool { return trim(strip_tags((string) ($faq['title'] ?? ''))) !== '' && trim(strip_tags((string) ($faq['text'] ?? ''))) !== ''; })); // $$$$$ Visible FAQ rows and FAQPage schema share the same non-empty localized record set.
 		$content = $this->getCityRefreshContentDefinition();
 		$reviews = array_values($content['reviews'] ?? []);
 		$safeLang = mysqli_real_escape_string($this->db, $this->lang);
@@ -1442,8 +1435,7 @@ class controller
 			$relatedCity['image_alt'] = (string) (($relatedCity['text1_file_alt'] ?? '') ?: ($relatedCity['title'] ?? ''));
 		}
 		unset($relatedCity);
-		$relatedCities = array_values(array_filter($relatedCities, static function (array $record): bool {
-			return !empty($record['url']); }));
+		$relatedCities = array_values(array_filter($relatedCities, static function (array $record): bool { return !empty($record['url']); }));
 
 		$mainLanguage = (string) ($this->glob['CCpu']->mainLang ?? 'en');
 		$canonical = (string) ($absoluteProductionUrls[$this->lang] ?? '');
@@ -1590,15 +1582,14 @@ class controller
 				continue;
 			}
 			$imageFile = $definition['image'] !== '' ? trim((string) ($route[$definition['image']] ?? '')) : '';
-			$blocks[] = ['title' => $definition['title'] !== '' ? (string) ($route[$definition['title']] ?? '') : '', 'body' => $body, 'image' => $imageFile !== '' ? $GLOBALS['uploadintercityurl'] . $imageFile : '', 'alt' => (string) (($definition['alt'] !== '' ? ($route[$definition['alt']] ?? '') : '') ?: $routeName)];
-		}
-		// $$$$$ Intercity records share the same heading cleanup and responsive table wrappers as airport, service, and city records.
-		$blocks = $this->normalizeRefreshLegacyContent($blocks)['blocks'];
+				$blocks[] = ['title' => $definition['title'] !== '' ? (string) ($route[$definition['title']] ?? '') : '', 'body' => $body, 'image' => $imageFile !== '' ? $GLOBALS['uploadintercityurl'] . $imageFile : '', 'alt' => (string) (($definition['alt'] !== '' ? ($route[$definition['alt']] ?? '') : '') ?: $routeName)];
+			}
+			// $$$$$ Intercity records share the same heading cleanup and responsive table wrappers as airport, service, and city records.
+			$blocks = $this->normalizeRefreshLegacyContent($blocks)['blocks'];
 
-		$cars = $this->cdb->getall("SELECT a.image, a.minimum_price, a.category_id, a.class_id, a.capacity, a.luggage, a.title__ AS title, a.text__ AS text, a.id, b.title__ AS title_category, c.title__ AS title_class FROM ws_cars a LEFT JOIN ws_lists_elements b ON a.category_id=b.id LEFT JOIN ws_lists_elements c ON a.class_id=c.id WHERE a.active=1 ORDER BY a.sort DESC");
+			$cars = $this->cdb->getall("SELECT a.image, a.minimum_price, a.category_id, a.class_id, a.capacity, a.luggage, a.title__ AS title, a.text__ AS text, a.id, b.title__ AS title_category, c.title__ AS title_class FROM ws_cars a LEFT JOIN ws_lists_elements b ON a.category_id=b.id LEFT JOIN ws_lists_elements c ON a.class_id=c.id WHERE a.active=1 ORDER BY a.sort DESC");
 		$faqs = $this->cdb->getall("SELECT id, title__ AS title, text__ AS text FROM ws_faq WHERE active='1' AND faq_title=" . $intercityId . " AND page_type='intercity' ORDER BY sort DESC, id ASC");
-		$faqs = array_values(array_filter($faqs, static function (array $faq): bool {
-			return trim(strip_tags((string) ($faq['title'] ?? ''))) !== '' && trim(strip_tags((string) ($faq['text'] ?? ''))) !== ''; })); // $$$$$ Visible route FAQs and FAQPage schema share the same non-empty localized records.
+		$faqs = array_values(array_filter($faqs, static function (array $faq): bool { return trim(strip_tags((string) ($faq['title'] ?? ''))) !== '' && trim(strip_tags((string) ($faq['text'] ?? ''))) !== ''; })); // $$$$$ Visible route FAQs and FAQPage schema share the same non-empty localized records.
 		$content = $this->getIntercityRefreshContentDefinition();
 		$safeLang = mysqli_real_escape_string($this->db, $this->lang);
 
@@ -1607,8 +1598,7 @@ class controller
 			$topAirport['url'] = $this->buildAirportRefreshUrl((string) ($topAirport['production_cpu'] ?? '')); // $$$$$ Preserve the legacy top-airport section using localized staged airport URLs.
 		}
 		unset($topAirport);
-		$topAirports = array_values(array_filter($topAirports, static function (array $record): bool {
-			return !empty($record['url']); }));
+		$topAirports = array_values(array_filter($topAirports, static function (array $record): bool { return !empty($record['url']); }));
 
 		$relatedRoutes = $this->cdb->getall("SELECT a.id, a.title__ AS title, a.preview__ AS preview, a.text1_file, a.text1_file_alt, cpu.cpu AS production_cpu FROM ws_inridecities AS a INNER JOIN ws_cpu AS cpu ON cpu.page_id=" . $intercityPageId . " AND cpu.elem_id=a.id AND cpu.lang='" . $safeLang . "' AND TRIM(cpu.cpu)<>'' WHERE a.active='1' AND a.id!=" . $intercityId . " ORDER BY a.sort DESC, a.id DESC LIMIT 8");
 		foreach ($relatedRoutes as &$relatedRoute) {
@@ -1618,8 +1608,7 @@ class controller
 			$relatedRoute['image_alt'] = (string) (($relatedRoute['text1_file_alt'] ?? '') ?: ($relatedRoute['title'] ?? ''));
 		}
 		unset($relatedRoute);
-		$relatedRoutes = array_values(array_filter($relatedRoutes, static function (array $record): bool {
-			return !empty($record['url']); }));
+		$relatedRoutes = array_values(array_filter($relatedRoutes, static function (array $record): bool { return !empty($record['url']); }));
 
 		$mainLanguage = (string) ($this->glob['CCpu']->mainLang ?? 'en');
 		$currentLanguage = (string) ($this->lang ?: $mainLanguage);
@@ -1852,7 +1841,7 @@ class controller
 		}
 
 		return $this->glob['templates']->render('fleet-refresh-test', array_merge([
-			'link' => $this->glob['defaultLinks'],
+		'link' => $this->glob['defaultLinks'],
 		], $data));
 	}
 	// $$$$$ REFRESH PRODUCTION FLEET DATA END
@@ -2304,7 +2293,7 @@ class controller
 			'link' => $this->glob['defaultLinks'],
 		], $data));
 	}
-
+	
 	public function impressum()
 	{
 		// $$$$$ Static legal page rendered on the refreshed blue shell without a ws_cpu record.
@@ -2998,29 +2987,17 @@ class controller
 		$demoDate = date('d/m/Y', strtotime('+2 days'));
 		if ($typeReservation === 'hourly') {
 			return [
-				'pickup' => 'Zurich Airport (ZRH)',
-				'pickup_lat' => '47.4581',
-				'pickup_lng' => '8.5555',
-				'date' => $demoDate,
-				'hours' => '13',
-				'mins' => '50',
-				'deadline' => 3,
+				'pickup' => 'Zurich Airport (ZRH)', 'pickup_lat' => '47.4581', 'pickup_lng' => '8.5555',
+				'date' => $demoDate, 'hours' => '13', 'mins' => '50', 'deadline' => 3,
 				'timezone' => $GLOBALS['timezone'] ?? 'Europe/Zurich',
 			];
 		}
 
 		return [
-			'pickup' => 'Zurich Airport (ZRH)',
-			'pickup_lat' => '47.4581',
-			'pickup_lng' => '8.5555',
-			'destination' => 'Marriott Hotel Zürich',
-			'destination_lat' => '47.3665',
-			'destination_lng' => '8.5390',
-			'date' => $demoDate,
-			'hours' => '13',
-			'mins' => '50',
-			'total_distance_km' => '12.4',
-			'total_duration_new' => '25 min',
+			'pickup' => 'Zurich Airport (ZRH)', 'pickup_lat' => '47.4581', 'pickup_lng' => '8.5555',
+			'destination' => 'Marriott Hotel Zürich', 'destination_lat' => '47.3665', 'destination_lng' => '8.5390',
+			'date' => $demoDate, 'hours' => '13', 'mins' => '50',
+			'total_distance_km' => '12.4', 'total_duration_new' => '25 min',
 			'timezone' => $GLOBALS['timezone'] ?? 'Europe/Zurich',
 		];
 	}
@@ -3134,8 +3111,8 @@ class controller
 		}
 
 		// continue as guest $$$$$ 
-		if ($ar_clean['task'] === 'guestUserHandler') {
-			if ($GLOBALS['loginAllow'] == false && isset($_SESSION['select_car'])) {
+		if ($ar_clean['task'] === 'guestUserHandler') { 
+			if( $GLOBALS['loginAllow'] == false && isset($_SESSION['select_car']) ){
 				$_SESSION['reservation_data']['guest_checkout'] = 1;
 				exit(json_encode(array('type' => 'ok', 'text' => $GLOBALS['ar_define_langterms']['MSG_ALL_SUCCESS'], 'link' => $this->glob['defaultLinks']['signin'])));
 			}

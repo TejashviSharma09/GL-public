@@ -38,7 +38,6 @@ $this->insert('partials/meta/meta',['page_data'=>$page_data,'image'=>$GLOBALS['u
     
 <?php // $this->insert('partials/intercity/airportwrap',['page_data' => $page_data]) ?>    
 
-
 <?php $this->insert('partials/airportcitypage',['page_data'=>$page_data,'imageurl'=>$GLOBALS['uploadintercityurl'],'pagename'=>'intercity']) ?>
    
   

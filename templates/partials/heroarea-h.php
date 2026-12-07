@@ -1,6 +1,6 @@
 <?php $layout->push('aftercsshead'); ?>
 
-<link href="<?php echo $GLOBALS['weburl']; ?>css/form.css" rel="stylesheet" async="async" as="preload" type="text/css"/>
+<link href="<?php echo $GLOBALS['weburl']; ?>css/form.css" rel="stylesheet" type="text/css"/>
 
 <?php $layout->end(); ?>
 

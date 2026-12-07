@@ -16,7 +16,7 @@ $this->layout('layouts/headerfooterlayout', ['title' => 'User Profile']) ?>
 
 <?php $this->push('csshead') ?>
 
-<link rel="shortcut icon" href="images/favicon.png" />
+
 
 <link href="<?= $GLOBALS['weburl']; ?>css/bootstrap.min.css" rel="stylesheet" async="async" as="preload" type="text/css"/>
 

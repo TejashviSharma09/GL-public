@@ -28,7 +28,7 @@ $this->layout('layouts/refreshlayout'); // $$$$$ Do not reuse or modify the live
 
 <?php $this->push('csshead'); ?>
 <link href="<?= $GLOBALS['weburl']; ?>css/bootstrap.min.css" rel="stylesheet" type="text/css">
-<link href="<?= $GLOBALS['weburl']; ?>css/home-figma-test.css?v=20261121-mobile-nav-1" rel="stylesheet" type="text/css"><!-- $$$$$ Load shared mobile booking and slider-control fixes. -->
+<link href="<?= $GLOBALS['weburl']; ?>css/home-figma-test.css?v=20260822-mobile-slider-controls-2" rel="stylesheet" type="text/css"><!-- $$$$$ Load shared mobile booking and slider-control fixes. -->
 <link href="<?= $GLOBALS['weburl']; ?>css/airport-refresh-test.css?v=20260815-airport-pricing-1" rel="stylesheet" type="text/css">
 <link href="<?= $GLOBALS['weburl']; ?>css/destinations-refresh-test.css?v=20260815-destinations-refresh-1" rel="stylesheet" type="text/css"><!-- $$$$$ Share the destinations visual language on its dedicated error page. -->
 <?php $this->end(); ?>
@@ -57,5 +57,5 @@ $this->layout('layouts/refreshlayout'); // $$$$$ Do not reuse or modify the live
 <?php $this->end(); ?>
 
 <?php $this->push('afterscriptsbottom'); ?>
-<script src="<?= $GLOBALS['weburl']; ?>js/home-figma-test.js?v=20260822-image-fallback-1"></script><!-- $$$$$ Reuse menu behavior and the shared refreshed-page image fallback. -->
+<script src="<?= $GLOBALS['weburl']; ?>js/home-figma-test.js?v=20260810-home-figma-test-2"></script><!-- $$$$$ Reuse menu behavior. -->
 <?php $this->end(); ?>

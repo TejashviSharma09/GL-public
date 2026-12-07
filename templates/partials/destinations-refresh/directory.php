@@ -1,5 +1,5 @@
 <?php
-// $$$$$ Directory orchestration delegates country cards and the empty state to isolated page-specific partials.
+// $$$$$ Initial directory partial consumes only escaped controller-grouped records; detailed card styling remains in the next page phase.
 $groups = is_array($groups ?? null) ? $groups : [];
 $content = is_array($content ?? null) ? $content : ['terms' => []];
 ?>
@@ -14,11 +14,26 @@ $content = is_array($content ?? null) ? $content : ['terms' => []];
         <?php if ($groups): ?>
             <div class="gl-destinations-directory__groups">
                 <?php foreach ($groups as $group): ?>
-                    <?php $this->insert('partials/destinations-refresh/country-group', ['group' => $group, 'content' => $content]); // $$$$$ Each country owns a semantic heading and localized named airport cards. ?>
+                    <section class="gl-destinations-country" aria-labelledby="destination-country-<?= (int) ($group['id'] ?? 0); ?>">
+                        <h3 id="destination-country-<?= (int) ($group['id'] ?? 0); ?>"><?= htmlspecialchars((string) ($group['name'] ?? ''), ENT_QUOTES, 'UTF-8'); ?></h3>
+                        <ul class="gl-destinations-country__list">
+                            <?php foreach (($group['airports'] ?? []) as $airport): ?>
+                                <li>
+                                    <a href="<?= htmlspecialchars((string) ($airport['url'] ?? ''), ENT_QUOTES, 'UTF-8'); ?>">
+                                        <span><?= htmlspecialchars(grandlane_refresh_plain_text($airport['title'] ?? ''), ENT_QUOTES, 'UTF-8'); ?></span>
+                                        <span aria-hidden="true">&rarr;</span>
+                                    </a>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </section>
                 <?php endforeach; ?>
             </div>
         <?php else: ?>
-            <?php $this->insert('partials/destinations-refresh/empty-state', ['content' => $content, 'links' => $links]); // $$$$$ Missing valid localized airport URLs produce an actionable, accessible empty state. ?>
+            <div class="gl-section__intro" role="status">
+                <h3><?= grandlane_refresh_term($content, 'empty_title', 'No destinations are available.'); ?></h3>
+                <p><?= grandlane_refresh_term($content, 'empty_description', 'Please contact our concierge team to arrange your journey.'); ?></p>
+            </div>
         <?php endif; ?>
 
         <?php if ($groups): ?>

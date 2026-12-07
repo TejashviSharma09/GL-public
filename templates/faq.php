@@ -3,7 +3,7 @@
 $this->insert('partials/meta/meta',['image'=>$GLOBALS['logoimage']]);
  $this->end() ?>
 <?php $this->push('csshead') ?>
-<link rel="shortcut icon" href="images/favicon.png" />
+
 <link href="<?php echo $GLOBALS['weburl']; ?>css/bootstrap.min.css" rel="stylesheet" async="async" type="text/css"/>
 <link href="<?php echo $GLOBALS['weburl']; ?>css/animate.css" rel="stylesheet" async="async" type="text/css"/>
 <link href="<?php echo $GLOBALS['weburl']; ?>css/icofont.css" rel="stylesheet" async="async" type="text/css"/>

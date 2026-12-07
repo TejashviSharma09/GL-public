@@ -39,25 +39,23 @@ return [
         'rail_journey' => ['code' => 'MSG_CARSELECT_REFRESH_RAIL_JOURNEY', 'fallback' => 'Your journey'],
         'rail_selected_vehicle' => ['code' => 'MSG_CARSELECT_REFRESH_RAIL_SELECTED_VEHICLE', 'fallback' => 'Selected vehicle'],
         'rail_no_vehicle' => ['code' => 'MSG_CARSELECT_REFRESH_RAIL_NO_VEHICLE', 'fallback' => 'Choose a vehicle to continue'],
-        'rail_price_note' => ['code' => 'MSG_CARSELECT_REFRESH_RAIL_PRICE_NOTE', 'fallback' => 'Fixed price Â· includes meet & greet'],
+        'rail_price_note' => ['code' => 'MSG_CARSELECT_REFRESH_RAIL_PRICE_NOTE', 'fallback' => 'Fixed price ¡¤ includes meet & greet'],
         'rail_passengers' => ['code' => 'MSG_CARSELECT_REFRESH_RAIL_PASSENGERS', 'fallback' => 'Passengers'],
-        'rail_included' => ['code' => 'MSG_CARSELECT_REFRESH_RAIL_INCLUDED', 'fallback' => 'Whatâ€™s included'],
+        'rail_included' => ['code' => 'MSG_CARSELECT_REFRESH_RAIL_INCLUDED', 'fallback' => "What¡¯s included"],
         'rail_cta' => ['code' => 'MSG_CARSELECT_REFRESH_RAIL_CTA', 'fallback' => 'Continue to passenger details'],
         'rail_cta_pending' => ['code' => 'MSG_CARSELECT_REFRESH_RAIL_CTA_PENDING', 'fallback' => 'Select a vehicle first'],
-        'rail_secure' => ['code' => 'MSG_CARSELECT_REFRESH_RAIL_SECURE', 'fallback' => 'Secure payment Â· no hidden fees'],
+        'rail_secure' => ['code' => 'MSG_CARSELECT_REFRESH_RAIL_SECURE', 'fallback' => 'Secure payment ¡¤ no hidden fees'],
 
         // $$$$$ "What's included" accordion
         'included_meet' => ['code' => 'MSG_CARSELECT_REFRESH_INCLUDED_MEET', 'fallback' => 'Meet & greet with a name board'],
         'included_tracking' => ['code' => 'MSG_CARSELECT_REFRESH_INCLUDED_TRACKING', 'fallback' => 'Flight tracking and waiting time'],
-        'included_water' => ['code' => 'MSG_CARSELECT_REFRESH_INCLUDED_WATER', 'fallback' => 'Complimentary still & sparkling water'],
         'included_wifi' => ['code' => 'MSG_CARSELECT_REFRESH_INCLUDED_WIFI', 'fallback' => 'Wi-Fi and chargers on board'],
         'included_child' => ['code' => 'MSG_CARSELECT_REFRESH_INCLUDED_CHILD', 'fallback' => 'Child seats on request'],
         'included_price' => ['code' => 'MSG_CARSELECT_REFRESH_INCLUDED_PRICE', 'fallback' => 'Fixed price, no hidden fees'],
 
         // $$$$$ Standard band
         'standard_title' => ['code' => 'MSG_CARSELECT_REFRESH_STANDARD_TITLE', 'fallback' => 'The Grandlane standard.'],
-        // 'standard_text' => ['code' => 'MSG_CARSELECT_REFRESH_STANDARD_TEXT', 'fallback' => 'Every vehicle is detailed before collection and arrives with a professional chauffeur, complimentary water, Wi-Fi and a calm, unhurried welcome.'],
-        'standard_text' => ['code' => 'MSG_CARSELECT_REFRESH_STANDARD_TEXT', 'fallback' => 'Need additional assistance? Please share your requirements in the â€œPickup notesâ€ field on the next step. Include the dimensions of any mobility device, especially folding wheelchairs, so we can confirm it will fit. Rigid-frame wheelchairs generally cannot be accommodated. For extra space, select Business Van.Need additional assistance? Please share your requirements in the â€œPickup notesâ€ field on the next step. Include the dimensions of any mobility device, especially folding wheelchairs, so we can confirm it will fit. Rigid-frame wheelchairs generally cannot be accommodated. For extra space, select Business Van.'],
+        'standard_text' => ['code' => 'MSG_CARSELECT_REFRESH_STANDARD_TEXT', 'fallback' => 'Every vehicle is detailed before collection and arrives with a professional chauffeur, complimentary water, Wi-Fi and a calm, unhurried welcome.'],
         'trust_meet' => ['code' => 'MSG_CARSELECT_REFRESH_TRUST_MEET', 'fallback' => 'Meet & greet'],
         'trust_tracking' => ['code' => 'MSG_CARSELECT_REFRESH_TRUST_TRACKING', 'fallback' => 'Flight tracking'],
         'trust_pricing' => ['code' => 'MSG_CARSELECT_REFRESH_TRUST_PRICING', 'fallback' => 'Fixed pricing'],
@@ -85,7 +83,7 @@ return [
         // $$$$$ Shared cabin inclusions: every step-2 card shows this identical bullet set through the
         // vehicle_features map below, so the labels live once here instead of per class.
         'feature_meet_greet' => ['code' => 'MSG_CARSELECT_REFRESH_FEATURE_MEET_GREET', 'fallback' => 'Personal meet & greet'],
-        'feature_wait_time' => ['code' => 'MSG_CARSELECT_REFRESH_FEATURE_WAIT_TIME', 'fallback' => '60 minutesâ€™ free wait time'],
+        'feature_wait_time' => ['code' => 'MSG_CARSELECT_REFRESH_FEATURE_WAIT_TIME', 'fallback' => '60 minutes¡¯ free wait time'],
         'feature_cancellation' => ['code' => 'MSG_CARSELECT_REFRESH_FEATURE_CANCELLATION', 'fallback' => 'Free cancellation up to 48 hours before pickup.'],
         'feature_amenities' => ['code' => 'MSG_CARSELECT_REFRESH_FEATURE_AMENITIES', 'fallback' => 'Complimentary bottled water, Wi-Fi, tissues & wipes.'],
     ],

@@ -2,10 +2,10 @@
 <?php if (!empty($blocks)): ?>
 <section class="gl-section gl-airport-content">
     <div class="gl-container">
-        <div class="gl-section__intro">
-            <p class="gl-eyebrow"><?= grandlane_refresh_term($content, 'content_eyebrow', 'Airport transfer service'); ?></p>
-            <h2><?= htmlspecialchars(grandlane_refresh_plain_text($airport['title'] ?? ''), ENT_QUOTES, 'UTF-8'); ?></h2>
-        </div>
+        <!--<div class="gl-section__intro">-->
+        <!--    <p class="gl-eyebrow"><?= grandlane_refresh_term($content, 'content_eyebrow', 'Airport transfer service'); ?></p>-->
+        <!--    <h2><?= htmlspecialchars(grandlane_refresh_plain_text($airport['title'] ?? ''), ENT_QUOTES, 'UTF-8'); ?></h2>-->
+        <!--</div>-->
         <div class="gl-airport-blocks">
             <?php foreach ($blocks as $index => $block): ?>
                 <article class="gl-airport-block <?= $index % 2 === 1 ? 'gl-airport-block--reverse' : ''; ?> <?= empty($block['image']) ? 'gl-airport-block--copy-only' : ''; ?>"><!-- $$$$$ Image-free record blocks, including text4, retain the original full-width presentation. -->
@@ -13,7 +13,7 @@
                         <div class="gl-airport-block__image"><img src="<?= htmlspecialchars($block['image'], ENT_QUOTES, 'UTF-8'); ?>" alt="<?= htmlspecialchars($block['alt'], ENT_QUOTES, 'UTF-8'); ?>" loading="lazy"></div>
                     <?php endif; ?>
                     <div class="gl-airport-block__copy">
-                        <?php if (!empty($block['title'])): ?><h3><?= htmlspecialchars(grandlane_refresh_plain_text($block['title']), ENT_QUOTES, 'UTF-8'); ?></h3><?php endif; ?>
+                        <?php if (!empty($block['title'])): ?><h2 style="margin: 0 0 16px !important; color: #172033 !important; font-size: clamp(1.6rem, 2.5vw, 2.35rem) !important; line-height: 1.1 !important;"><?= htmlspecialchars(grandlane_refresh_plain_text($block['title']), ENT_QUOTES, 'UTF-8'); ?></h2><?php endif; ?>
                         <div class="gl-airport-rich-text"><?= $block['body']; // $$$$$ Shared responsive rich-text boundary covers headings, paragraphs, media, lists, and record tables. ?></div>
                         <?php if ($index === 0): ?>
                             <div class="gl-airport-block__actions">

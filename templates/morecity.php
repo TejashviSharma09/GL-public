@@ -28,9 +28,6 @@ global $pageData,$CCpu,$Main,$Db,$Main,$templates,$defaultLinks;
 
 
 
-<link rel="shortcut icon" href="images/favicon.png" />
-
-
 
 <link href="<?= $GLOBALS['weburl']; ?>css/bootstrap.min.css" rel="stylesheet" async="async" type="text/css"/>
 
@@ -226,6 +223,8 @@ global $pageData,$CCpu,$Main,$Db,$Main,$templates,$defaultLinks;
     <script type="text/javascript" src="<?= $GLOBALS['weburl']; ?>js/slick.js" as="script"  ></script> 
 
     <script type="text/javascript" src="<?= $GLOBALS['weburl']; ?>js/custom.js" as="script"  ></script>
+    
+    <script> console.log('more cities') </script>
 
 <?php $this->end() ?>
 

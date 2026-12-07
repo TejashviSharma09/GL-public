@@ -131,3 +131,4 @@ mb_internal_encoding('UTF-8');
 header('Content-Type: text/html; charset=utf-8');
 header('X-Robots-Tag: noindex, nofollow');
 echo $html;
+
