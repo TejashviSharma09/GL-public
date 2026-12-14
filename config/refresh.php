@@ -57,6 +57,7 @@ if (!function_exists('grandlane_refresh_apply_legacy_blue_shell')) {
 		$shellStylesheetUrl = $shellAssets['stylesheet'];
 		$shellScriptUrl = $shellAssets['script'];
 
+        /*
 		$themeAssets = '<link rel="preconnect" href="https://fonts.googleapis.com">'
 			. '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
 			. '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">' // $$$$$ Load the same typography contract used by refreshed page templates.
@@ -66,9 +67,30 @@ if (!function_exists('grandlane_refresh_apply_legacy_blue_shell')) {
 			. '<link href="'
 			. htmlspecialchars($shellStylesheetUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
 			. '" rel="stylesheet" type="text/css">';
+		*/
+		$fontHints = '';
+
+        if (strpos($html, 'rel="preconnect" href="https://fonts.googleapis.com"') === false) {
+            $fontHints .= '<link rel="preconnect" href="https://fonts.googleapis.com">';
+        }
+        
+        if (strpos($html, 'rel="preconnect" href="https://fonts.gstatic.com"') === false) {
+            $fontHints .= '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>';
+        }
+        
+        $themeAssets = $fontHints
+            . '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">' // $$$$$ Load the same typography contract used by refreshed page templates.
+			. '<link href="'
+			. htmlspecialchars($stylesheetUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
+			. '" rel="stylesheet" type="text/css">'
+			. '<link href="'
+			. htmlspecialchars($shellStylesheetUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
+			. '" rel="stylesheet" type="text/css">';
+    
 		$shellScript = '<script src="'
 			. htmlspecialchars($shellScriptUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
 			. '"></script>';
+		
 		// $$$$$ REFRESH LEGACY SHARED SHELL ASSETS END
 
 		$themedHtml = preg_replace('~</head>~i', $themeAssets . '</head>', $html, 1);

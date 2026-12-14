@@ -11,6 +11,8 @@
     <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1, shrink-to-fit=no">
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0,user-scalable=0"/>
+
+<!--
 <link rel="preconnect" href="https://www.googletagmanager.com">
 <link rel="preconnect" href="https://www.google.com">
 <link rel="preconnect" href="https://www.googleapis.com" crossorigin>
@@ -19,9 +21,13 @@
 <link rel="preconnect" href="https://www.google.co.in">
 <link rel="preconnect" href="https://clients1.google.com">
 <link rel="preconnect" href="https://code.jquery.com" crossorigin>
-<!-- Crucial for Google Fonts performance -->
+<!-- Crucial for Google Fonts performance
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://gstatic.com" crossorigin>
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <!-- DNS Prefetch fallback for older browsers -->
 <link rel="dns-prefetch" href="https://www.googletagmanager.com">
 <meta name="robots" content="index, follow">
