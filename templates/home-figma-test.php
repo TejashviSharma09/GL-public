@@ -376,7 +376,19 @@ $this->insert('partials/meta/meta', ['page_data' => $homeMetaData, 'image' => $G
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link href="<?= $GLOBALS['weburl']; ?>css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+
+<?php /* ?> 
 <link href="<?= $GLOBALS['weburl']; ?>css/intlTelInput.css" rel="stylesheet" type="text/css" />
+<?php */ ?> 
+<link rel="stylesheet"
+      href="<?= $GLOBALS['weburl']; ?>css/intlTelInput.css"
+      media="print"
+      onload="this.onload=null;this.media='all'">
+<noscript>
+    <link rel="stylesheet"
+          href="<?= $GLOBALS['weburl']; ?>css/intlTelInput.css">
+</noscript>
+
     <?php /* $$$$$ Cache-bust the home booking Places dropdown enhancement while the test page is under active development. */ ?>
     <link href="<?= $GLOBALS['weburl']; ?>css/home-figma-test.css?v=20260905-local-gallery-1" rel="stylesheet" type="text/css" /><!-- $$$$$ Cache-bust the local gallery conversion. -->
 <link rel="preload" href="https://grandlanetransfer.com/css/datetimepicker/jquery.datetimepicker.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -411,7 +423,9 @@ $this->insert('partials/meta/meta', ['page_data' => $homeMetaData, 'image' => $G
     <?php $this->insert('partials/home-structured-data', ['homeServices' => $homeServices ?? [], 'homeCities' => $homeCities ?? [], 'homeFaqs' => $homeFaqs ?? [], 'pageData' => $homeMetaData]); // $$$$$ Preserve homepage schema with localized production values. ?>
 </main>
 
-<?php $this->push('scriptsbottom'); ?>
+<?php 
+/*
+$this->push('scriptsbottom'); ?>
 <!-- $$$$$ Booking dependency load order mirrors templates/home.php before partial/common booking scripts execute. -->
 <script src="<?= $GLOBALS['weburl']; ?>js/jquery-1.11.1.min.js"></script>
 <script src="<?= $GLOBALS['weburl']; ?>js/datetimepicker/jquery.datetimepicker.full.js"></script>
@@ -424,4 +438,15 @@ $this->insert('partials/meta/meta', ['page_data' => $homeMetaData, 'image' => $G
 <!-- $$$$$ Dependency scripts were moved to scriptsbottom above so the booking partial can execute after them. -->
 <!-- $$$$$ Cache-bust the home booking Places dropdown enhancement while the test page is under active development. -->
 <script src="<?= $GLOBALS['weburl']; ?>js/home-figma-test.js?v=20260822-image-fallback-1"></script><!-- $$$$$ Cache-bust shared image fallbacks plus mobile booking controls. -->
+<?php $this->end(); 
+*/
+?>
+
+<?php $this->push('scriptsbottom'); ?>
+<script defer src="<?= $GLOBALS['weburl']; ?>js/jquery-1.11.1.min.js"></script>
+<script defer src="<?= $GLOBALS['weburl']; ?>js/datetimepicker/jquery.datetimepicker.full.js"></script>
+<script defer src="<?= $GLOBALS['weburl']; ?>js/popper.min.js"></script>
+<script defer src="<?= $GLOBALS['weburl']; ?>js/bootstrap.min.js"></script>
+<script defer src="<?= $GLOBALS['weburl']; ?>js/intlTelInput.js"></script>
+<script defer src="<?= $GLOBALS['weburl']; ?>js/home-figma-test.js?v=20261214-defer-1"></script>
 <?php $this->end(); ?>

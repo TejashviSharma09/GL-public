@@ -2,6 +2,12 @@
     "use strict";
 
     var grandlaneRefreshScript = document.currentScript; // $$$$$ Retain the executing asset URL before deferred initialization loses currentScript.
+    var glWaitForDom = document.readyState === "loading" ||
+    (
+        document.readyState === "interactive" &&
+        grandlaneRefreshScript &&
+        grandlaneRefreshScript.defer
+    );
 
     // $$$$$ Replace unavailable refreshed-page media with one locally owned neutral illustration.
     function initGrandlaneImageFallbacks() {
@@ -61,7 +67,7 @@
         });
     }
 
-    if (document.readyState === "loading") {
+    if (glWaitForDom) {
         document.addEventListener("DOMContentLoaded", initGrandlaneImageFallbacks);
     } else {
         initGrandlaneImageFallbacks();
@@ -97,7 +103,7 @@
         }
     }
 
-    if (document.readyState === "loading") {
+    if (glWaitForDom) {
         document.addEventListener("DOMContentLoaded", initHomeFigmaHeroVideo);
     } else {
         initHomeFigmaHeroVideo();
@@ -130,7 +136,7 @@
         window.addEventListener("scroll", requestUpdate, { passive: true });
     }
 
-    if (document.readyState === "loading") {
+    if (glWaitForDom) {
         document.addEventListener("DOMContentLoaded", initHomeFigmaTransparentHeader);
     } else {
         initHomeFigmaTransparentHeader();
@@ -353,7 +359,7 @@
         });
     }
 
-    if (document.readyState === "loading") {
+    if (glWaitForDom) {
         document.addEventListener("DOMContentLoaded", initHomeFigmaSliders);
     } else {
         initHomeFigmaSliders();
@@ -1480,7 +1486,7 @@
         });
     }
 
-    if (document.readyState === "loading") {
+    if (glWaitForDom) {
         document.addEventListener("DOMContentLoaded", initHomeFigmaBooking);
     } else {
         initHomeFigmaBooking();
@@ -1616,7 +1622,7 @@
         refreshActivePanel();
     }
 
-    if (document.readyState === "loading") {
+    if (glWaitForDom) {
         document.addEventListener("DOMContentLoaded", initHomeFigmaExperience);
     } else {
         initHomeFigmaExperience();
@@ -1637,7 +1643,7 @@
         });
     }
 
-    if (document.readyState === "loading") {
+    if (glWaitForDom) {
         document.addEventListener("DOMContentLoaded", initHomeFigmaFooterActions);
     } else {
         initHomeFigmaFooterActions();
@@ -1664,3 +1670,4 @@
         }
     }, true);
 })();
+

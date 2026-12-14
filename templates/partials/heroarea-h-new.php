@@ -1,28 +1,9 @@
 <?php $layout->push('aftercsshead'); ?>
 
-<?php
-// $$$$$ Refresh-only booking labels resolve from a page-neutral contract while legacy dictionary fields remain unchanged.
-$refreshContent = is_array($refreshContent ?? null)
-    ? $refreshContent
-    : (is_array($homeContent ?? null) ? $homeContent : ['terms' => []]); // $$$$$ Preserve compatibility with older refresh template calls.
-$homeBookingTerm = static function (string $key, string $fallback) use ($refreshContent): string {
-    $value = $refreshContent['terms'][$key]['value'] ?? $fallback;
-    return htmlspecialchars(html_entity_decode((string) $value, ENT_QUOTES, 'UTF-8'), ENT_QUOTES, 'UTF-8');
-};
-?>
-<link href="<?php echo $GLOBALS['weburl']; ?>css/form.css" rel="stylesheet" async="async" as="preload" type="text/css"/>
+<!-- <link href="<?php echo $GLOBALS['weburl']; ?>css/form.css" rel="stylesheet" async="async" as="preload" type="text/css"/> -->
+<link rel="stylesheet" href="<?= $GLOBALS['weburl']; ?>css/form.css">
 
 <?php $layout->end(); ?>
-
-<?php
-// $$$$$ Home figma test first-paint defaults; original booking fields remain in place for compatibility.
-$glHomeFigmaTest = !empty($home_figma_test);
-$glDefaultBookingDate = $glHomeFigmaTest ? date('d/m/Y', strtotime('+1 day')) : date('d/m/Y');
-$glDefaultBookingHour = date('H');
-$glDefaultBookingMinute = str_pad((string) ((round(((int) date('i')) / 5) * 5) % 60), 2, '0', STR_PAD_LEFT);
-$glDefaultBookingTime = $glDefaultBookingHour . ':' . $glDefaultBookingMinute;
-$glDefaultBookingTimeLabel = date('g:i A', strtotime($glDefaultBookingTime));
-?>
 
 
 
@@ -64,7 +45,7 @@ $glDefaultBookingTimeLabel = date('g:i A', strtotime($glDefaultBookingTime));
 <i class="canel-txt remove"><a href="javascript:void(0);" tabindex="0">Cancel</a></i>
                      <label><?=$GLOBALS['ar_define_langterms']['MSG_ALL_GTSCU60']?></label>
 
-                     <input id="autocomplete_pickup"  value="" onFocus="geolocatePickup();"  onFocusout="saveDataForm( 'one_way' , 'pickup' , $(this).val() )"  type="text" class="pickup form-control" placeholder="<?= $homeBookingTerm('booking_location_placeholder', 'Address, airport, hotel,...'); ?>"  />                             
+                     <input id="autocomplete_pickup"  value="" onFocus="geolocatePickup();"  onFocusout="saveDataForm( 'one_way' , 'pickup' , $(this).val() )"  type="text" class="pickup form-control" placeholder="Address, airport, hotel,..."  />                             
 
                      <span class="form-icon"><img src="<?= $GLOBALS['weburl'] ?>images/location.svg" alt="Pickup and drop-off Location - Grandlane"/></span>
 
@@ -76,7 +57,7 @@ $glDefaultBookingTimeLabel = date('g:i A', strtotime($glDefaultBookingTime));
 
                          <label><?=$GLOBALS['ar_define_langterms']['MSG_ALL_GTSCU53']?></label>                             
 
-                         <input id="autocomplete_destination" value="" onFocus="geolocateDestination()"  onFocusout="saveDataForm( 'one_way','destination',$(this).val() )" type="text" placeholder="<?= $homeBookingTerm('booking_location_placeholder', 'Address, airport, hotel,...'); ?>" class="destionation form-control"/>
+                         <input id="autocomplete_destination" value="" onFocus="geolocateDestination()"  onFocusout="saveDataForm( 'one_way','destination',$(this).val() )" type="text" placeholder="Address, airport, hotel,..." class="destionation form-control"/>
 
                          <span class="form-icon"><img src="<?= $GLOBALS['weburl'] ?>images/location.svg" alt="Pickup and drop-off Location - Grandlane"/></span>
 
@@ -86,13 +67,13 @@ $glDefaultBookingTimeLabel = date('g:i A', strtotime($glDefaultBookingTime));
 
                      <label><?=$GLOBALS['ar_define_langterms']['MSG_ALL_GTSCU62']?></label>
 
-                     <input type="text" id="datetimepicker1" name="date_oneway"   value="<?php echo $glDefaultBookingDate; ?>"  placeholder="" class="date form-control" autocomplete="off"/>                            
+                     <input type="text" id="datetimepicker1" name="date_oneway"   value="<?php echo date('d/m/Y') ?>"  placeholder="" class="date form-control" autocomplete="off"/>                            
 
                      <span class="form-icon"><img src="<?= $GLOBALS['weburl'] ?>images/calendar.svg" alt="Date and Time - Book Grandlane"/></span>
 
                     </div>                              
 
-                    <div class="form-group mobiledate<?= $glHomeFigmaTest ? ' is-time-combined' : ''; ?>">
+                    <div class="form-group mobiledate">
 
                         <div class="form-row">
 
@@ -106,9 +87,9 @@ $glDefaultBookingTimeLabel = date('g:i A', strtotime($glDefaultBookingTime));
 
                                         <option  hidden value=""><?php  //echo $hourplace; ?> </option>
 
-                                    <option value="00">12 AM (00:00)</option>
+                                        <option value="00">12 AM (00:00)</option>
 
-                                        <option <?= $glHomeFigmaTest && $glDefaultBookingHour === '01' ? 'selected' : ''; ?> value="01">1 AM (01:00)</option>
+                                        <option value="01">1 AM (01:00)</option>
 
                                         <option value="02">2 AM (02:00)</option>
 
@@ -204,17 +185,9 @@ $glDefaultBookingTimeLabel = date('g:i A', strtotime($glDefaultBookingTime));
 
                         </div>
 
-                        <?php if ($glHomeFigmaTest): ?>
-                            <div class="gl-time-combo-wrap">
-                                <label for="gl-time-oneway"><?= $homeBookingTerm('booking_time', 'Time'); ?></label>
-                                <input type="text" id="gl-time-oneway" class="gl-time-combo form-control" value="<?= htmlspecialchars($glDefaultBookingTimeLabel, ENT_QUOTES, 'UTF-8'); ?>" data-time-value="<?= htmlspecialchars($glDefaultBookingTime, ENT_QUOTES, 'UTF-8'); ?>" readonly aria-label="Time">
-                                <span class="form-icon gl-time-combo-icon"><img src="<?= $GLOBALS['weburl'] ?>images/time1.svg" alt="Time of your booking - Grandlane"/></span>
-                            </div>
-                        <?php endif; ?>
-
                     </div>                                  
 
-                     <button type="button" class="btn-orange w-100" onclick="control_type_reservation( 'one_way' )"><?= $GLOBALS['ar_define_langterms']['MSG_ALL_GTSCU65']; // $homeBookingTerm('booking_search', 'Search'); ?></button><!-- $$$$$ Active-language booking action. -->
+                     <button type="button" class="btn-orange w-100" onclick="control_type_reservation( 'one_way' )"><?=$GLOBALS['ar_define_langterms']['MSG_ALL_GTSCU65']?></button>
 
                 </form>
 
@@ -242,7 +215,7 @@ $glDefaultBookingTimeLabel = date('g:i A', strtotime($glDefaultBookingTime));
 
                     <div class="form-group">
 <i class="canel-txt remove"><a href="javascript:void(0);" tabindex="0">Cancel</a></i>
-                     <label><?= $homeBookingTerm('booking_duration', 'Duration'); ?></label>
+                     <label>Duration</label>
 
                      <!-- <input type="text" class="form-control" placeholder="2 hours"> -->
 
@@ -282,13 +255,13 @@ $glDefaultBookingTimeLabel = date('g:i A', strtotime($glDefaultBookingTime));
 
                          <!-- <input type="text" class="form-control" placeholder="Sun, Aug 21, 2022"> -->
 
-                         <input type="text" id="datetimepicker3" class="form-control"  readonly class="date" value="<?= $glHomeFigmaTest ? htmlspecialchars($glDefaultBookingDate, ENT_QUOTES, 'UTF-8') : ''; ?>" placeholder="Sun, Aug 21, 2022"/>
+                         <input type="text" id="datetimepicker3" class="form-control"  readonly class="date" placeholder="Sun, Aug 21, 2022"/>
 
                          <span class="form-icon"><img src="<?= $GLOBALS['weburl'] ?>images/calendar.svg" alt="Date of your booking - Grandlane"/></span>
 
                     </div>
 
-                    <div class="form-group mobiledate<?= $glHomeFigmaTest ? ' is-time-combined' : ''; ?>">
+                    <div class="form-group mobiledate">
 
                         <div class="form-row">
 
@@ -398,17 +371,9 @@ $glDefaultBookingTimeLabel = date('g:i A', strtotime($glDefaultBookingTime));
 
                          </div>
 
-                        <?php if ($glHomeFigmaTest): ?>
-                            <div class="gl-time-combo-wrap">
-                                <label for="gl-time-hourly"><?= $homeBookingTerm('booking_time', 'Time'); ?></label>
-                                <input type="text" id="gl-time-hourly" class="gl-time-combo form-control" value="<?= htmlspecialchars($glDefaultBookingTimeLabel, ENT_QUOTES, 'UTF-8'); ?>" data-time-value="<?= htmlspecialchars($glDefaultBookingTime, ENT_QUOTES, 'UTF-8'); ?>" readonly aria-label="Time">
-                                <span class="form-icon gl-time-combo-icon"><img src="<?= $GLOBALS['weburl'] ?>images/time1.svg" alt="Time of your booking - Grandlane"/></span>
-                            </div>
-                        <?php endif; ?>
-
                     </div>                      
 
-                    <button type="button" class="btn-orange w-100" onclick="control_type_reservation( 'hourly' )"><?= $GLOBALS['ar_define_langterms']['MSG_ALL_GTSCU65']; //$homeBookingTerm('booking_search', 'Search'); ?></button><!-- $$$$$ Active-language booking action. -->
+                    <button type="button" class="btn-orange w-100" onclick="control_type_reservation( 'hourly' )"><?=$GLOBALS['ar_define_langterms']['MSG_ALL_GTSCU58']?></button>
 
                 </form>
 

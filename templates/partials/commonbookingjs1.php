@@ -45,7 +45,7 @@
 		  getDate();
 		};
 
-		$(function() {
+		function grandlaneInitLegacyBooking() {
 			<?
 			$StartDate = get_start_min_date_reserve();
 			$ArrAccessTime = array();
@@ -229,7 +229,15 @@
 		        	}, false );
 
 		        }		   
-		});
+		}
+
+		if (typeof window.jQuery === 'function') {
+			window.jQuery(grandlaneInitLegacyBooking);
+		} else {
+			document.addEventListener('DOMContentLoaded', function () {
+				grandlaneInitLegacyBooking.call(document);
+			}, { once: true });
+		}
 
 		var componentForm = {
 	        street_number: 'short_name',

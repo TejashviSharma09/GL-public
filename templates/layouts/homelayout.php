@@ -8,9 +8,9 @@
 
 <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1, shrink-to-fit=no">
-    
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0,user-scalable=0"/>
+    <!-- <meta name="viewport" content="width=device-width, minimum-scale=1.0, initial-scale=1, shrink-to-fit=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0,user-scalable=0"/> -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <!--
 <link rel="preconnect" href="https://www.googletagmanager.com">
@@ -21,7 +21,6 @@
 <link rel="preconnect" href="https://www.google.co.in">
 <link rel="preconnect" href="https://clients1.google.com">
 <link rel="preconnect" href="https://code.jquery.com" crossorigin>
-<!-- Crucial for Google Fonts performance
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://gstatic.com" crossorigin>
 -->
